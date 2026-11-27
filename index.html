@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F5F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Verbos">
 <title>Verbos — Verb Speed Drill</title>
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F6F62'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='bold'%3EV%3C/text%3E%3C/svg%3E">
@@ -12,86 +16,105 @@
   --bg: #F7F5F0; --card: #FFFFFF; --border: #E7E3D8; --text: #1F2421; --muted: #7D786C;
   --pill: #EFEBE1; --accent: #2F6F62; --accent-c: #FFFFFF;
   --good: #2E7D4F; --warn: #B26A00; --bad: #B3261E; --good-bg: #E6F3EA; --warn-bg: #FBF1E4; --bad-bg: #FBE9E7;
-  --fs: 18px;
+  --acc: #C2410C; --fs: 18px;
 }
 :root[data-theme="dark"] {
   --bg: #15181A; --card: #1F2326; --border: #33393D; --text: #ECEAE4; --muted: #9A968C;
   --pill: #2A2F33; --accent: #5FB3A0; --accent-c: #0E1412;
-  --good: #6CC38D; --warn: #E3A64A; --bad: #F08A80; --good-bg: #1E3127; --warn-bg: #3A2E1A; --bad-bg: #3B2220;
+  --good: #6CC38D; --warn: #E3A64A; --bad: #F08A80; --good-bg: #1E3127; --warn-bg: #3A2E1A; --bad-bg: #3B2220; --acc: #FF9A5C;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] {
     --bg: #15181A; --card: #1F2326; --border: #33393D; --text: #ECEAE4; --muted: #9A968C;
     --pill: #2A2F33; --accent: #5FB3A0; --accent-c: #0E1412;
-    --good: #6CC38D; --warn: #E3A64A; --bad: #F08A80; --good-bg: #1E3127; --warn-bg: #3A2E1A; --bad-bg: #3B2220;
+    --good: #6CC38D; --warn: #E3A64A; --bad: #F08A80; --good-bg: #1E3127; --warn-bg: #3A2E1A; --bad-bg: #3B2220; --acc: #FF9A5C;
   }
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { font-size: var(--fs); }
 html, body { margin: 0; background: var(--bg); color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
 button, input, select, textarea { font: inherit; color: inherit; }
-#app { max-width: 760px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+#app { max-width: 640px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
 .hidden { display: none !important; }
 h1 { font-size: 1.6rem; margin: 0; letter-spacing: -0.01em; }
 h2 { font-size: 1.1rem; margin: 1.4rem 0 0.6rem; }
-h3 { font-size: 0.95rem; margin: 1rem 0 0.4rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+h3 { font-size: 0.85rem; margin: 1rem 0 0.4rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.topbar .spacer { flex: 1; }
+.spacer { flex: 1; }
 .ver { color: var(--muted); font-size: 0.75rem; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
-.btn { background: var(--pill); border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem 0.9rem; cursor: pointer; }
-.btn:hover { border-color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+.btn { background: var(--pill); border: 1px solid var(--border); border-radius: 12px; padding: 0.55rem 0.95rem; cursor: pointer; }
 .btn.primary { background: var(--accent); color: var(--accent-c); border-color: var(--accent); }
-.btn.small { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
-.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-.mode { text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
-.mode:hover { border-color: var(--accent); }
-.mode b { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+.btn.small { padding: 0.35rem 0.65rem; font-size: 0.85rem; }
+.rule-box { background: var(--warn-bg); color: var(--warn); border-radius: 12px; padding: 10px 14px; font-weight: 600; margin-bottom: 12px; text-align: center; }
+.modes { display: grid; gap: 10px; }
+.mode { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 14px 16px; min-height: 72px; cursor: pointer; }
+.mode:active { border-color: var(--accent); }
+.mode b { display: block; font-size: 1.15rem; margin-bottom: 2px; }
 .mode span { color: var(--muted); font-size: 0.85rem; }
-.mode-opts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
-.mode-opts input[type=text], select { max-width: 100%; min-width: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.3rem 0.5rem; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.mode-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.mode-row input, .mode-row select, .settings select { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.4rem 0.6rem; max-width: 100%; min-width: 0; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
 .stat .n { font-size: 1.5rem; font-weight: 700; }
 .stat .l { color: var(--muted); font-size: 0.8rem; }
-table.list { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-table.list td, table.list th { padding: 4px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+table.list { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+table.list td, table.list th { padding: 5px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 table.list th { color: var(--muted); font-weight: 600; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .muted { color: var(--muted); }
-/* run screen */
-.runbar { display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; flex-wrap: wrap; }
-.runbar .spacer { flex: 1; }
-.timebar { height: 6px; background: var(--pill); border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
-.timebar div { height: 100%; width: 0; background: var(--good); }
-.clock { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; min-height: 1.2em; }
-.prompt { font-size: 2.1rem; line-height: 1.25; text-align: center; margin: 1.6rem 0 0.4rem; font-weight: 600; word-wrap: break-word; }
-.prompt .dot { color: var(--muted); font-weight: 400; padding: 0 0.15em; }
-.prompt .person { color: var(--accent); }
-.prompt.switch .person { text-decoration: underline; text-underline-offset: 0.2em; }
-.prompt.ctx { font-size: 1.55rem; font-weight: 500; }
-.prompt .blank { color: var(--accent); font-weight: 700; }
-.prompt .inf { color: var(--muted); }
-.hint { text-align: center; color: var(--muted); font-size: 0.9rem; min-height: 1.3em; margin-bottom: 1rem; }
-#answer { display: block; width: 100%; font-size: 1.8rem; text-align: center; padding: 0.5rem; border-radius: 12px;
-  border: 2px solid var(--border); background: var(--card); outline: none; }
-#answer:focus { border-color: var(--accent); }
-#answer:disabled { opacity: 0.6; }
-.accents { display: flex; justify-content: center; gap: 6px; margin: 10px 0; flex-wrap: wrap; }
-.accents button { min-width: 2.6rem; padding: 0.35rem 0.5rem; font-size: 1.15rem; background: var(--pill); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
-.feedback { text-align: center; font-size: 1.35rem; min-height: 3.4rem; padding: 0.4rem; border-radius: 12px; margin-top: 6px; }
-.feedback.good { color: var(--good); }
-.feedback.warn { color: var(--warn); background: var(--warn-bg); }
-.feedback.bad { color: var(--bad); background: var(--bad-bg); }
-.feedback .sub { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
-.keys-help { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 14px; }
-/* end screen */
-.score { font-size: 2.4rem; font-weight: 700; }
-.read { font-size: 1.2rem; font-weight: 600; color: var(--accent); }
-pre.log { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.82rem; }
 .ok { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
-.settings label { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+
+/* ---------- run screen ---------- */
+#run { display: flex; flex-direction: column; min-height: calc(100dvh - max(14px, env(safe-area-inset-top)) - max(20px, env(safe-area-inset-bottom))); }
+.runbar { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 0.85rem; min-height: 36px; }
+.timebar { height: 6px; background: var(--pill); border-radius: 3px; overflow: hidden; margin: 6px 0 10px; }
+.timebar div { height: 100%; width: 0; background: var(--good); }
+.stage { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px 16px; cursor: pointer; user-select: none; min-height: 300px; }
+.stage.revealed { cursor: default; }
+.prompt { font-size: clamp(40px, 10vw, 60px); line-height: 1.15; font-weight: 650; }
+.prompt .part { display: inline-block; }
+.prompt .dot { color: var(--muted); font-weight: 400; padding-right: 0.25em; }
+.prompt .person { color: var(--accent); }
+.prompt.switch .person { font-size: 1.3em; display: block; }
+.prompt .sub { display: block; font-size: 0.45em; color: var(--muted); font-weight: 500; margin-top: 0.3em; }
+.prompt.ctx { font-size: clamp(28px, 7vw, 40px); font-weight: 550; line-height: 1.3; }
+.prompt .blank { color: var(--accent); font-weight: 750; }
+.prompt .inf { color: var(--muted); }
+.english { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
+.tap-hint { color: var(--muted); font-size: 0.8rem; margin-top: 18px; }
+.reveal { margin-top: 18px; width: 100%; }
+.time { font-size: 3rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1; }
+.band { display: inline-block; font-size: 0.95rem; font-weight: 700; border-radius: 999px; padding: 3px 12px; margin-left: 8px; vertical-align: middle; }
+.band.fast { background: var(--good-bg); color: var(--good); }
+.band.ok { background: var(--warn-bg); color: var(--warn); }
+.band.slow { background: var(--bad-bg); color: var(--bad); }
+.answer { font-size: clamp(40px, 11vw, 60px); font-weight: 750; margin-top: 12px; line-height: 1.15; }
+.answer .st { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; color: var(--accent); }
+.answer .acc { color: var(--acc); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+.explain { color: var(--muted); font-size: 1rem; margin-top: 6px; }
+.alt { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+.trigger { margin-top: 10px; font-size: 0.95rem; color: var(--text); background: var(--pill); border-radius: 10px; padding: 6px 10px; display: inline-block; }
+.bottom { position: sticky; bottom: 0; padding-top: 12px; background: var(--bg); }
+.bigbtn { display: block; width: 100%; min-height: 72px; border-radius: 18px; border: 0; font-size: 1.35rem; font-weight: 700; cursor: pointer; }
+.bigbtn.reveal-btn { background: var(--accent); color: var(--accent-c); }
+.mark { display: flex; gap: 10px; }
+.mark .bigbtn { flex: 1; }
+.bigbtn.missed { background: var(--bad-bg); color: var(--bad); border: 2px solid var(--bad); }
+.bigbtn.got { background: var(--good-bg); color: var(--good); border: 2px solid var(--good); }
+.hear { display: block; margin: 0 auto 10px; min-height: 44px; padding: 0.4rem 1.2rem; }
+.keys-help { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 8px; }
+@media (hover: none) { .keys-help { display: none; } }
+
+/* ---------- summary ---------- */
+.score { font-size: 2.6rem; font-weight: 750; }
+.read { font-size: 1.15rem; font-weight: 650; color: var(--accent); }
+pre.log { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.82rem; }
+.settings label { display: flex; gap: 10px; align-items: center; margin: 10px 0; min-height: 32px; }
+.settings input[type=checkbox] { width: 22px; height: 22px; flex: none; }
 textarea { width: 100%; min-height: 8rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 0.85rem; }
 .pass { color: var(--good); font-weight: 700; } .fail { color: var(--bad); font-weight: 700; }
 #print-area { display: none; }
@@ -101,11 +124,6 @@ textarea { width: 100%; min-height: 8rem; background: var(--bg); border: 1px sol
   #print-area table { width: 100%; border-collapse: collapse; font-size: 12pt; }
   #print-area td, #print-area th { border: 1px solid #999; padding: 6px 8px; text-align: left; }
   #print-area .pb { page-break-before: always; }
-}
-@media (max-width: 520px) {
-  .prompt { font-size: 1.7rem; } .prompt.ctx { font-size: 1.3rem; } #answer { font-size: 1.5rem; }
-  .accents { gap: 4px; } .accents button { min-width: 2.25rem; padding: 0.35rem 0.3rem; }
-  .runbar { gap: 8px; }
 }
 </style>
 </head>
@@ -119,25 +137,35 @@ textarea { width: 100%; min-height: 8rem; background: var(--bg); border: 1px sol
     <span class="spacer"></span>
     <button class="btn small" id="btn-settings">Settings</button>
   </div>
+  <div class="rule-box">Be strict: hesitated, self-corrected, or wrong accent/ending = Missed.</div>
 
   <div class="modes">
-    <div class="mode" data-mode="warmup"><b>Warm-up</b><span>12 prompts · Version A misses + 4 of your slowest. Daily.</span></div>
-    <div class="mode" data-mode="drill"><b>Drill</b><span>Adaptive, endless. Weighted toward misses and slow forms.</span></div>
-    <div class="mode" data-mode="switch"><b>Switch</b><span>One verb, one tense, the subject changes every prompt.</span></div>
-    <div class="mode" data-mode="context"><b>Context</b><span>20 trigger sentences. Pick the tense from the trigger.</span></div>
     <div class="card" style="margin:0">
-      <b>Test (20 items)</b><div class="muted" style="font-size:.85rem">4 each from Tiers 1–5, seeded and replayable.</div>
-      <div class="mode-opts">
-        <input type="text" id="test-seed" size="11" aria-label="Test version">
-        <button class="btn small primary" id="btn-test">Start</button>
+      <b style="font-size:1.15rem">Test (20)</b>
+      <div class="muted" style="font-size:.85rem">4 each from Tiers 1–5. Same version name = same set.</div>
+      <div class="mode-row">
+        <input type="text" id="test-seed" size="10" aria-label="Test version">
+        <button class="btn primary" id="btn-test">Start</button>
         <button class="btn small" id="btn-print">Print</button>
       </div>
     </div>
+    <button class="mode" data-mode="drill"><b>Drill</b><span>Adaptive and endless. Weighted toward misses and slow forms. Summary every 20.</span></button>
     <div class="card" style="margin:0">
-      <b>Tier focus</b><div class="muted" style="font-size:.85rem">20 adaptive prompts from one tier.</div>
-      <div class="mode-opts">
+      <b style="font-size:1.15rem">Tier focus</b>
+      <div class="muted" style="font-size:.85rem">Drill one tier alone.</div>
+      <div class="mode-row">
         <select id="tier-select" aria-label="Tier"></select>
-        <button class="btn small primary" id="btn-tier">Start</button>
+        <button class="btn primary" id="btn-tier">Start</button>
+      </div>
+    </div>
+    <button class="mode" data-mode="context"><b>Context</b><span>20 trigger sentences across the tiers. Say the form (or the whole sentence).</span></button>
+    <div class="card" style="margin:0">
+      <b style="font-size:1.15rem">Switch</b>
+      <div class="muted" style="font-size:.85rem">One verb and tense per round; the subject changes every prompt.</div>
+      <div class="mode-row">
+        <label class="muted" for="switch-rounds">Rounds</label>
+        <select id="switch-rounds"><option>3</option><option>5</option><option>8</option><option>10</option></select>
+        <button class="btn primary" id="btn-switch">Start</button>
       </div>
     </div>
   </div>
@@ -156,9 +184,9 @@ textarea { width: 100%; min-height: 8rem; background: var(--bg); border: 1px sol
   <div class="row" style="margin-top:6px">
     <button class="btn small" id="btn-export">Export JSON</button>
     <button class="btn small" id="btn-import">Import JSON</button>
-    <button class="btn small" id="btn-csv-all">All history (CSV)</button>
     <input type="file" id="import-file" accept=".json,application/json" class="hidden">
   </div>
+  <p class="muted" style="font-size:.78rem">On a phone: open <b>achilles951214.github.io/Verbos</b> (or this file from any static host) and use Share → <b>Add to Home Screen</b>. It then opens full-screen and works offline.</p>
   <p class="muted" style="font-size:.78rem" id="starter-note"></p>
 </section>
 
@@ -167,22 +195,38 @@ textarea { width: 100%; min-height: 8rem; background: var(--bg); border: 1px sol
   <div class="runbar">
     <b id="run-mode"></b><span id="run-progress"></span><span id="run-extra"></span>
     <span class="spacer"></span>
-    <button class="btn small" id="btn-again" title="Show the last answer again (↑)">Show again</button>
+    <button class="btn small hidden" id="btn-undo" title="Undo last mark (U)">Undo</button>
     <button class="btn small" id="btn-end">End</button>
   </div>
-  <div class="timebar"><div id="timefill"></div></div>
-  <div class="clock" id="clock"></div>
-  <div class="prompt" id="prompt"></div>
-  <div class="hint" id="hint"></div>
-  <input id="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="es" enterkeyhint="go" aria-label="Answer">
-  <div class="accents" id="accents"></div>
-  <div class="feedback" id="feedback"></div>
-  <div class="keys-help">Enter = check · ↑ = show again · Esc = end · type <code>a'</code> → á, <code>n~</code> → ñ</div>
+  <div class="timebar" id="timebar"><div id="timefill"></div></div>
+  <div class="stage" id="stage">
+    <div class="prompt" id="prompt"></div>
+    <div class="english hidden" id="english"></div>
+    <div class="tap-hint" id="tap-hint">Say it aloud, then tap anywhere to reveal</div>
+    <div class="reveal hidden" id="reveal">
+      <div><span class="time" id="r-time"></span><span class="band" id="r-band"></span></div>
+      <div class="answer" id="r-answer"></div>
+      <div class="explain" id="r-explain"></div>
+      <div class="alt" id="r-alt"></div>
+      <div class="trigger hidden" id="r-trigger"></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div id="pre-reveal"><button class="bigbtn reveal-btn" id="btn-reveal">Reveal</button></div>
+    <div id="post-reveal" class="hidden">
+      <button class="btn hear" id="btn-hear">🔊 Hear it</button>
+      <div class="mark">
+        <button class="bigbtn missed" id="btn-missed">Missed</button>
+        <button class="bigbtn got" id="btn-got">Got it</button>
+      </div>
+    </div>
+    <div class="keys-help">Space = Reveal · ← or J = Missed · → or K = Got it · H = Hear it · U = Undo · Esc = End</div>
+  </div>
 </section>
 
-<!-- ============ END ============ -->
+<!-- ============ SUMMARY ============ -->
 <section id="end" class="hidden">
-  <div class="topbar"><h1 id="end-title">Session</h1><span class="spacer"></span></div>
+  <div class="topbar"><h1 id="end-title">Session</h1></div>
   <div class="card">
     <div class="score" id="end-score"></div>
     <div id="end-line"></div>
@@ -190,30 +234,29 @@ textarea { width: 100%; min-height: 8rem; background: var(--bg); border: 1px sol
     <div class="muted" id="end-compare" style="font-size:.9rem;margin-top:4px"></div>
   </div>
   <div class="card">
-    <h3 style="margin-top:0">Session log (copy for Friday)</h3>
+    <h3 style="margin-top:0">Missed and slow</h3>
     <pre class="log" id="end-log"></pre>
-    <div class="row">
-      <button class="btn small primary" id="btn-copy">Copy log</button>
-      <button class="btn small" id="btn-csv">Download CSV</button>
-      <span id="copy-msg" class="muted"></span>
-    </div>
+    <div class="row"><button class="btn primary" id="btn-copy">Copy</button><span id="copy-msg" class="muted"></span></div>
   </div>
-  <div class="card"><h3 style="margin-top:0">Items</h3><div id="end-items"></div></div>
-  <div class="row">
-    <button class="btn primary" id="btn-repeat">Again</button>
-    <button class="btn" id="btn-replay" class="hidden">Replay this version</button>
+  <div class="row" style="margin-bottom:12px">
+    <button class="btn primary" id="btn-continue">Continue</button>
+    <button class="btn" id="btn-repeat">Again</button>
+    <button class="btn" id="btn-replay">Replay this version</button>
     <button class="btn" id="btn-home">Home</button>
   </div>
+  <div class="card"><h3 style="margin-top:0">All items</h3><div id="end-items"></div></div>
 </section>
 
 <!-- ============ SETTINGS ============ -->
 <section id="settings" class="hidden settings">
-  <div class="topbar"><h1>Settings</h1><span class="spacer"></span><button class="btn small" id="btn-settings-done">Done</button></div>
+  <div class="topbar"><h1>Settings</h1><span class="spacer"></span><button class="btn" id="btn-settings-done">Done</button></div>
   <div class="card">
     <label><input type="checkbox" id="set-vosotros"> Include vosotros</label>
-    <label><input type="checkbox" id="set-strict"> Strict accents (accent error = wrong). Tier 3 is always strict.</label>
-    <label><input type="checkbox" id="set-shortcuts"> Accent shortcuts while typing (a' → á, n~ → ñ, u: → ü)</label>
-    <label><input type="checkbox" id="set-speak"> Speak the correct form after each answer (browser voice, es-ES/es-MX)</label>
+    <label><input type="checkbox" id="set-english"> Show the English meaning in Context mode</label>
+    <label><input type="checkbox" id="set-bar"> 10-second bar</label>
+    <label><input type="checkbox" id="set-haptic"> Vibrate on Reveal (if the phone supports it)</label>
+    <label>Speech voice <select id="set-voice"><option value="es-ES">Spain (es-ES)</option><option value="es-MX">Mexico (es-MX)</option></select></label>
+    <label><input type="checkbox" id="set-handsfree"> Hands-free: read the prompt aloud, wait 4 s, then say and show the answer (not in Test)</label>
     <label>Theme <select id="set-theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
     <label>Font size <select id="set-font"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
   </div>
@@ -223,8 +266,8 @@ textarea { width: 100%; min-height: 8rem; background: var(--bg); border: 1px sol
   </div>
   <div class="card">
     <h3 style="margin-top:0">Your own trigger sentences</h3>
-    <p class="muted" style="font-size:.85rem;margin-top:0">One per line: <code>sentence | answer | tier</code>. Put the blank as <code>____</code> and the infinitive in brackets. Alternatives with <code>/</code>.<br>
-      e.g. <code>Espero que tú ____ (venir) mañana. | vengas | 4</code></p>
+    <p class="muted" style="font-size:.85rem;margin-top:0">One per line: <code>sentence | answer | tier</code>, optionally <code>| English | rule</code>. Put the blank as <code>____</code> and the infinitive in brackets.<br>
+      e.g. <code>Espero que tú ____ (venir) mañana. | vengas | 4 | I hope you come tomorrow. | espero que → present subj.</code></p>
     <textarea id="set-ctx" spellcheck="false"></textarea>
     <div class="row"><button class="btn small primary" id="btn-ctx-save">Save sentences</button><span id="ctx-msg" class="muted"></span></div>
   </div>
@@ -249,7 +292,7 @@ textarea { width: 100%; min-height: 8rem; background: var(--bg); border: 1px sol
 
 <script>
 'use strict';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '2.0.0';
 const STARTER_DATE = '2026-11-26';
 const STORE_KEY = 'verbos.v1';
 
@@ -258,24 +301,24 @@ const STORE_KEY = 'verbos.v1';
    ===================================================================== */
 const PERSONS = ['1s', '2s', '3s', '1p', '2p', '3p'];
 const PIDX = { '1s': 0, '2s': 1, '3s': 2, '1p': 3, '2p': 4, '3p': 5 };
-const PERSON_LABEL = { '1s': 'yo', '2s': 'tú', '3s': 'él/ella', '1p': 'nosotros', '2p': 'vosotros', '3p': 'ellos' };
+const PERSON_LABEL = { '1s': 'yo', '2s': 'tú', '3s': 'él', '1p': 'nosotros', '2p': 'vosotros', '3p': 'ellos' };
 const PERSON_SHOW = { '1s': ['yo'], '2s': ['tú'], '3s': ['él', 'ella', 'usted'], '1p': ['nosotros'], '2p': ['vosotros'], '3p': ['ellos', 'ellas', 'ustedes'] };
 const REFL = ['me', 'te', 'se', 'nos', 'os', 'se'];
 
 const TENSES = {
-  pres:      { label: 'presente' },
-  pret:      { label: 'pretérito' },
-  impf:      { label: 'imperfecto' },
-  fut:       { label: 'futuro' },
-  cond:      { label: 'condicional' },
-  psubj:     { label: 'presente subj.' },
-  isubj:     { label: 'imperfecto subj.' },
-  pperf:     { label: 'pret. perfecto', aux: 'pres' },
-  plusc:     { label: 'pluscuamperfecto', aux: 'impf' },
-  futperf:   { label: 'futuro perfecto', aux: 'fut' },
-  condperf:  { label: 'condicional perfecto', aux: 'cond' },
-  ppsubj:    { label: 'presente perf. subj.', aux: 'psubj' },
-  pluscsubj: { label: 'pluscuamperf. subj.', aux: 'isubj' },
+  pres:      { label: 'presente', say: 'presente' },
+  pret:      { label: 'pretérito', say: 'pretérito' },
+  impf:      { label: 'imperfecto', say: 'imperfecto' },
+  fut:       { label: 'futuro', say: 'futuro' },
+  cond:      { label: 'condicional', say: 'condicional' },
+  psubj:     { label: 'presente subj.', say: 'presente de subjuntivo' },
+  isubj:     { label: 'imperfecto subj.', say: 'imperfecto de subjuntivo' },
+  pperf:     { label: 'pret. perfecto', aux: 'pres', say: 'pretérito perfecto' },
+  plusc:     { label: 'pluscuamperfecto', aux: 'impf', say: 'pluscuamperfecto' },
+  futperf:   { label: 'futuro perfecto', aux: 'fut', say: 'futuro perfecto' },
+  condperf:  { label: 'condicional perfecto', aux: 'cond', say: 'condicional perfecto' },
+  ppsubj:    { label: 'presente perf. subj.', aux: 'psubj', say: 'pretérito perfecto de subjuntivo' },
+  pluscsubj: { label: 'pluscuamperf. subj.', aux: 'isubj', say: 'pluscuamperfecto de subjuntivo' },
 };
 const LABEL_TO_TENSE = {};
 for (const [k, t] of Object.entries(TENSES)) LABEL_TO_TENSE[t.label] = k;
@@ -283,7 +326,7 @@ LABEL_TO_TENSE['pluscuamperfecto subj.'] = 'pluscsubj';
 const COMPOUND = ['pperf', 'plusc', 'futperf', 'condperf', 'ppsubj', 'pluscsubj'];
 
 /* =====================================================================
-   2. VERB OVERRIDE TABLES (Section 6). Everything else is rule-generated.
+   2. VERB OVERRIDE TABLES (Section 7). Everything else is rule-generated.
    yo: irregular yo present (also the base of the present subjunctive)
    sc: present stem change ('ie' | 'ue' | 'i'); -ir verbs also change in
        3s/3p preterite and nosotros/vosotros present subjunctive.
@@ -336,7 +379,8 @@ const PARTICIPLES = {
 };
 
 /* =====================================================================
-   3. GENERATOR (Section 6 rules)
+   3. GENERATOR. Each form is built as {s: stem, e: ending, n: note, whole}
+   so the Reveal screen can show the rule ("hic- + ieron", "tendr- + é").
    ===================================================================== */
 const ENDINGS = {
   pres:  { ar: ['o','as','a','amos','áis','an'], er: ['o','es','e','emos','éis','en'], ir: ['o','es','e','imos','ís','en'] },
@@ -346,7 +390,9 @@ const ENDINGS = {
   cond:  ['ía','ías','ía','íamos','íais','ían'],
   psubj: { ar: ['e','es','e','emos','éis','en'], er: ['a','as','a','amos','áis','an'] },
 };
-function deacc(s) { return s.normalize('NFD').replace(/[\u0301\u0300\u0308]/g, '').normalize('NFC'); }
+function P(s, e, n, whole) { return { s, e: e || '', n: n || '', whole: !!whole }; }
+function str(pt) { return pt.s + pt.e; }
+function deacc(s) { return s.normalize('NFD').replace(/[́̀̈]/g, '').normalize('NFC'); }
 function split(inf) { return { stem: inf.slice(0, -2), type: deacc(inf).slice(-2) }; }
 function isNosVos(i) { return i === 3 || i === 4; }
 function isThird(i) { return i === 2 || i === 5; }
@@ -357,6 +403,7 @@ function frontAdjust(stem) {
   if (stem.endsWith('z')) return stem.slice(0, -1) + 'c';
   return stem;
 }
+function spellNote(stem) { return stem.endsWith('c') ? 'c→qu' : stem.endsWith('g') ? 'g→gu' : stem.endsWith('z') ? 'z→c' : ''; }
 function applySC(stem, sc) {
   if (sc === 'ue') {
     let k = stem.lastIndexOf('o');
@@ -366,6 +413,7 @@ function applySC(stem, sc) {
   const k = stem.lastIndexOf('e');
   return stem.slice(0, k) + (sc === 'ie' ? 'ie' : 'i') + stem.slice(k + 1);
 }
+function scNote(stem, sc) { return sc === 'ue' ? (stem.includes('o') ? 'o→ue' : 'u→ue') : sc === 'ie' ? 'e→ie' : 'e→i'; }
 // -ir stem changers: e→i, o→u (3s/3p preterite, nos/vos present subjunctive)
 function irChange(stem, sc) {
   const v = sc === 'ue' ? 'o' : 'e';
@@ -376,155 +424,183 @@ function irChange(stem, sc) {
 function isUir(stem, type) { return type === 'ir' && /u$/.test(stem) && !/[gq]u$/.test(stem); }
 function vowelStem(stem, type) { return type !== 'ar' && /[aeo]$/.test(stem); }
 
-function presentForm(inf, d, i) {
-  if (d.pres) return d.pres[i];
-  if (i === 0 && d.yo) return d.yo;
+function presentParts(inf, d, i) {
+  if (d.pres) return P(d.pres[i], '', 'irregular', true);
+  if (i === 0 && d.yo) return P(d.yo, '', 'irregular yo', true);
   const { stem, type } = split(inf);
-  let s = stem;
-  if (d.sc && !isNosVos(i)) s = applySC(stem, d.sc);
-  if (isUir(stem, type) && !isNosVos(i)) s = s + 'y';
-  return s + ENDINGS.pres[type][i];
+  let s = stem, n = '';
+  if (d.sc && !isNosVos(i)) { s = applySC(stem, d.sc); n = scNote(stem, d.sc); }
+  if (isUir(stem, type) && !isNosVos(i)) { s = s + 'y'; n = 'adds y'; }
+  return P(s, ENDINGS.pres[type][i], n);
 }
-function preteriteForm(inf, d, i) {
-  if (d.pret) return d.pret[i];
+function preteriteParts(inf, d, i) {
+  if (d.pret) return P(d.pret[i], '', 'irregular', true);
   const { stem, type } = split(inf);
   if (d.strong) {
-    if (i === 2 && d.pret3s) return d.pret3s;
+    if (i === 2 && d.pret3s) return P(d.pret3s, '', `strong stem ${d.strong}-, 3s ${d.pret3s}`, true);
     const j = d.strong.endsWith('j');
-    return d.strong + ['e', 'iste', 'o', 'imos', 'isteis', j ? 'eron' : 'ieron'][i];
+    const e = ['e', 'iste', 'o', 'imos', 'isteis', j ? 'eron' : 'ieron'][i];
+    return P(d.strong, e, j && i === 5 ? 'j-stem takes -eron' : 'strong stem, no accent');
   }
-  if (type === 'ar') return (i === 0 ? frontAdjust(stem) : stem) + ENDINGS.pret.ar[i];
-  if (vowelStem(stem, type)) return stem + ['í', 'íste', 'yó', 'ímos', 'ísteis', 'yeron'][i];
-  if (isUir(stem, type)) return stem + ['í', 'iste', 'yó', 'imos', 'isteis', 'yeron'][i];
-  let s = stem;
-  if (type === 'ir' && d.sc && isThird(i)) s = irChange(stem, d.sc);
-  return s + ENDINGS.pret.er[i];
+  if (type === 'ar') {
+    if (i === 0) { const fa = frontAdjust(stem); return P(fa, 'é', fa !== stem ? spellNote(stem) : ''); }
+    return P(stem, ENDINGS.pret.ar[i]);
+  }
+  if (vowelStem(stem, type)) { const e = ['í', 'íste', 'yó', 'ímos', 'ísteis', 'yeron'][i]; return P(stem, e, e.includes('y') ? 'i→y' : 'accent on í'); }
+  if (isUir(stem, type)) { const e = ['í', 'iste', 'yó', 'imos', 'isteis', 'yeron'][i]; return P(stem, e, e.includes('y') ? 'i→y' : ''); }
+  if (type === 'ir' && d.sc && isThird(i)) return P(irChange(stem, d.sc), ENDINGS.pret.er[i], d.sc === 'ue' ? 'o→u' : 'e→i');
+  return P(stem, ENDINGS.pret.er[i]);
 }
-function imperfectForm(inf, d, i) {
-  if (d.impf) return d.impf[i];
+function imperfectParts(inf, d, i) {
+  if (d.impf) return P(d.impf[i], '', 'irregular', true);
   const { stem, type } = split(inf);
-  return stem + ENDINGS.impf[type === 'ar' ? 'ar' : 'er'][i];
+  return P(stem, ENDINGS.impf[type === 'ar' ? 'ar' : 'er'][i]);
 }
-function futureStem(inf, d) { return d.fut || deacc(inf); }
-function presSubjForm(inf, d, i) {
-  if (d.psubj) return d.psubj[i];
+function futCondParts(inf, d, i, tense) {
+  const e = ENDINGS[tense][i];
+  if (d.fut) return P(d.fut, e, 'irregular stem, same for futuro and condicional');
+  return P(deacc(inf), e, '', true);
+}
+function presSubjParts(inf, d, i) {
+  if (d.psubj) return P(d.psubj[i], '', 'irregular', true);
   const { stem, type } = split(inf);
-  let s;
-  if (d.yo || d.pres) s = presentForm(inf, d, 0).replace(/o$/, '');
-  else if (isUir(stem, type)) s = stem + 'y';
-  else if (d.sc) s = isNosVos(i) ? (type === 'ir' ? irChange(stem, d.sc) : stem) : applySC(stem, d.sc);
-  else s = stem;
-  if (type === 'ar') s = frontAdjust(s);
-  return s + ENDINGS.psubj[type === 'ar' ? 'ar' : 'er'][i];
+  let s, n = '';
+  if (d.yo || d.pres) { const yo = str(presentParts(inf, d, 0)); s = yo.replace(/o$/, ''); n = 'from yo ' + yo; }
+  else if (isUir(stem, type)) { s = stem + 'y'; n = 'adds y'; }
+  else if (d.sc) {
+    if (isNosVos(i)) { if (type === 'ir') { s = irChange(stem, d.sc); n = d.sc === 'ue' ? 'o→u' : 'e→i'; } else { s = stem; n = 'no stem change in nosotros'; } }
+    else { s = applySC(stem, d.sc); n = scNote(stem, d.sc); }
+  } else s = stem;
+  if (type === 'ar') { const fa = frontAdjust(s); if (fa !== s) { n = (n ? n + '; ' : '') + spellNote(s); s = fa; } }
+  return P(s, ENDINGS.psubj[type === 'ar' ? 'ar' : 'er'][i], n);
 }
 function accentLastVowel(s) {
   const map = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
   for (let k = s.length - 1; k >= 0; k--) if (map[s[k]]) return s.slice(0, k) + map[s[k]] + s.slice(k + 1);
   return s;
 }
-// returns [-ra form, -se form]
-function impSubjForms(inf, i) {
+// [-ra parts, -se parts]
+function impSubjParts(inf, i) {
   const d = VERBS[inf] || {};
-  const base = preteriteForm(inf, d, 5).slice(0, -3); // ellos preterite minus -ron
+  const p3 = str(preteriteParts(inf, d, 5));
+  const base = p3.slice(0, -3); // ellos preterite minus -ron
   const b = i === 3 ? accentLastVowel(base) : base;
-  return [b + ['ra', 'ras', 'ra', 'ramos', 'rais', 'ran'][i], b + ['se', 'ses', 'se', 'semos', 'seis', 'sen'][i]];
+  const n = 'from ellos ' + p3 + (i === 3 ? '; accent before -ramos' : '');
+  return [P(b, ['ra', 'ras', 'ra', 'ramos', 'rais', 'ran'][i], n), P(b, ['se', 'ses', 'se', 'semos', 'seis', 'sen'][i], n)];
 }
-function participle(inf) {
-  if (PARTICIPLES[inf]) return PARTICIPLES[inf];
+function participleParts(inf) {
+  if (PARTICIPLES[inf]) return P(PARTICIPLES[inf], '', 'irregular participle', true);
   const { stem, type } = split(inf);
-  if (type === 'ar') return stem + 'ado';
-  return stem + (vowelStem(stem, type) ? 'ído' : 'ido');
+  if (type === 'ar') return P(stem, 'ado');
+  return vowelStem(stem, type) ? P(stem, 'ído', 'accent on í') : P(stem, 'ido');
 }
-function simpleForm(inf, tense, i) {
+function participle(inf) { return str(participleParts(inf)); }
+function simpleParts(inf, tense, i) {
   const d = VERBS[inf] || {};
   switch (tense) {
-    case 'pres': return presentForm(inf, d, i);
-    case 'pret': return preteriteForm(inf, d, i);
-    case 'impf': return imperfectForm(inf, d, i);
-    case 'fut': return futureStem(inf, d) + ENDINGS.fut[i];
-    case 'cond': return futureStem(inf, d) + ENDINGS.cond[i];
-    case 'psubj': return presSubjForm(inf, d, i);
-    case 'isubj': return impSubjForms(inf, i)[0];
+    case 'pres': return presentParts(inf, d, i);
+    case 'pret': return preteriteParts(inf, d, i);
+    case 'impf': return imperfectParts(inf, d, i);
+    case 'fut': case 'cond': return futCondParts(inf, d, i, tense);
+    case 'psubj': return presSubjParts(inf, d, i);
+    case 'isubj': return impSubjParts(inf, i)[0];
   }
   throw new Error('Unknown tense ' + tense);
 }
+// "hic- + ieron (strong stem, no accent)"; whole-word stems (infinitive, overrides) get no hyphen
+function explainPart(pt) {
+  const t = pt.e ? (pt.whole ? pt.s + ' + ' + pt.e : pt.s + '- + ' + pt.e) : pt.s;
+  return t + (pt.n ? ' (' + pt.n + ')' : '');
+}
 function isReflexive(verb) { return /se$/.test(verb) && verb.length > 4 && !VERBS[verb]; }
-// All accepted answers; the first is the one shown.
-function answersFor(verb, tense, p) {
+// {main, alts[], explain}
+function derive(verb, tense, p) {
   const i = PIDX[p];
   const refl = isReflexive(verb);
   const inf = refl ? verb.slice(0, -2) : verb;
   const T = TENSES[tense];
-  let forms;
+  let forms, explain;
   if (T.aux) {
-    const part = participle(inf);
-    const aux = T.aux === 'isubj' ? impSubjForms('haber', i) : [simpleForm('haber', T.aux, i)];
-    forms = aux.map(a => a + ' ' + part);
-  } else if (tense === 'isubj') forms = impSubjForms(inf, i);
-  else forms = [simpleForm(inf, tense, i)];
-  if (refl) forms = forms.map(f => REFL[i] + ' ' + f);
-  return forms;
-}
-function conjugate(verb, tense, p) { return answersFor(verb, tense, p)[0]; }
-function partLabels(verb, tense) {
-  const l = [];
-  if (isReflexive(verb)) l.push('pronoun');
-  if (TENSES[tense].aux) l.push('auxiliary', 'participle'); else l.push('verb');
-  return l;
-}
-
-/* =====================================================================
-   4. GRADING
-   ===================================================================== */
-function norm(s) { return String(s || '').normalize('NFC').toLowerCase().replace(/[’`´]/g, "'").trim().replace(/\s+/g, ' '); }
-function grade(typed, answers, labels, strict) {
-  const t = norm(typed);
-  if (!t) return { ok: false, accent: false, failed: labels.length > 1 ? 'no answer' : null };
-  for (const a of answers) if (t === norm(a)) return { ok: true, accent: false, failed: null };
-  for (const a of answers) if (deacc(t) === deacc(norm(a))) return { ok: !strict, accent: true, failed: strict ? 'accent' : null };
-  let failed = null;
-  if (labels.length > 1) {
-    const typedParts = t.split(' ').map(deacc);
-    const bad = labels.filter((lab, k) => !answers.some(a => {
-      const want = norm(a).split(' ')[k];
-      return want !== undefined && typedParts.includes(deacc(want));
-    }));
-    failed = bad.length ? bad.join(' + ') : 'word order';
+    const pp = participleParts(inf);
+    const aux = T.aux === 'isubj' ? impSubjParts('haber', i).map(str) : [str(simpleParts('haber', T.aux, i))];
+    forms = aux.map(a => a + ' ' + str(pp));
+    explain = 'haber ' + aux[0] + ' + ' + explainPart(pp);
+  } else if (tense === 'isubj') {
+    const pts = impSubjParts(inf, i);
+    forms = pts.map(str); explain = explainPart(pts[0]);
+  } else {
+    const pt = simpleParts(inf, tense, i);
+    forms = [str(pt)]; explain = explainPart(pt);
   }
-  return { ok: false, accent: false, failed };
+  if (refl) { forms = forms.map(f => REFL[i] + ' ' + f); explain = REFL[i] + ' + ' + explain; }
+  return { main: forms[0], alts: forms.slice(1), explain };
 }
-// accent shortcuts: a' → á, n~ → ñ, u: → ü
-function applyShortcuts(s) {
-  return s.replace(/([aeiouAEIOU])['’]/g, (m, v) => ({ a:'á',e:'é',i:'í',o:'ó',u:'ú',A:'Á',E:'É',I:'Í',O:'Ó',U:'Ú' })[v])
-          .replace(/n~/g, 'ñ').replace(/N~/g, 'Ñ').replace(/u:/g, 'ü');
-}
+function conjugate(verb, tense, p) { return derive(verb, tense, p).main; }
 
 /* =====================================================================
-   5. TIERS (Section 7)
+   4. STRESS AND ACCENT HIGHLIGHT
+   Index of the stressed vowel in a word and whether it carries a written accent.
+   ===================================================================== */
+function stressIndex(word) {
+  const w = word.toLowerCase();
+  const acc = w.search(/[áéíóú]/);
+  if (acc >= 0) return { i: acc, accent: true };
+  const isV = k => {
+    const c = w[k];
+    if (!'aeiouü'.includes(c)) return false;
+    if (c === 'u' && k > 0 && (w[k - 1] === 'q' || w[k - 1] === 'g') && 'ei'.includes(w[k + 1] || '')) return false; // silent u
+    return true;
+  };
+  const strong = c => 'aeo'.includes(c);
+  const nuclei = []; let cur = null;
+  for (let k = 0; k < w.length; k++) {
+    if (isV(k)) {
+      if (cur && strong(w[cur[cur.length - 1]]) && strong(w[k])) { nuclei.push(cur); cur = [k]; }
+      else if (cur) cur.push(k); else cur = [k];
+    } else if (cur) { nuclei.push(cur); cur = null; }
+  }
+  if (cur) nuclei.push(cur);
+  if (!nuclei.length) return null;
+  const n = /[aeiouns]$/.test(w) && nuclei.length > 1 ? nuclei[nuclei.length - 2] : nuclei[nuclei.length - 1];
+  const sk = n.find(k => strong(w[k]));
+  return { i: sk !== undefined ? sk : n[n.length - 1], accent: false };
+}
+function markStress(word) { const s = stressIndex(word); return s ? word.slice(0, s.i) + '[' + word[s.i] + ']' + word.slice(s.i + 1) : word; }
+function stressHtml(phrase) {
+  return phrase.split(' ').map(w => {
+    const s = stressIndex(w);
+    if (!s) return esc(w);
+    return esc(w.slice(0, s.i)) + `<span class="${s.accent ? 'acc' : 'st'}">${esc(w[s.i])}</span>` + esc(w.slice(s.i + 1));
+  }).join(' ');
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
+
+/* =====================================================================
+   5. TIERS (Section 8)
    ===================================================================== */
 const ONLY_3S = { haber: true, llover: true };
 const STRONG_SET = v => !!(VERBS[v] && (VERBS[v].strong || VERBS[v].pret));
 const SPELL_CGZ = v => /(car|gar|zar)$/.test(v);
 const TIERS = {
-  1: { name: 'Strong preterite stems', short: 'strong preterite',
+  1: { name: 'Strong preterite stems',
        verbs: ['hacer','dar','estar','traer','tener','poder','poner','venir','decir','querer','saber','ser','ir','ver','andar','conducir','haber'],
        tenses: ['pret'], w: (v, p) => ({ '1s': 2.5, '2s': 1, '3s': 3, '1p': 1, '2p': 0.5, '3p': 3 })[p] },
-  2: { name: 'Future and conditional stems', short: 'future/conditional',
+  2: { name: 'Future and conditional stems',
        verbs: ['tener','venir','hacer','decir','poder','saber','querer','poner','salir','haber','valer','caber'],
        tenses: ['fut','cond'], w: (v, p) => ({ '1s': 2, '2s': 1, '3s': 1, '1p': 2, '2p': 0.5, '3p': 2 })[p] },
-  3: { name: 'Imperfect accents and irregulars', short: 'imperfect', strict: true,
+  3: { name: 'Imperfect accents and irregulars',
        verbs: ['tener','venir','hacer','vivir','comer','estar','ser','ir','ver','hablar','trabajar','jugar','cantar'],
        tenses: ['impf'], w: (v, p) => p === '1p' ? 4 : (p === '2p' ? 0.5 : 1) },
-  4: { name: 'Present subjunctive', short: 'present subj.',
+  4: { name: 'Present subjunctive',
        verbs: ['ser','estar','ir','saber','haber','dar','ver','tener','venir','hacer','poner','salir','decir','poder','querer','conocer','conducir','pensar','dormir','pedir','volver'],
        tenses: ['psubj'], w: (v, p) => p === '1p' ? 1.5 : (p === '2p' ? 0.5 : 1) },
-  5: { name: 'Imperfect subjunctive', short: 'imperfect subj.',
+  5: { name: 'Imperfect subjunctive',
        verbs: ['ser','ir','tener','hacer','estar','poder','poner','venir','decir','saber','querer','dar','ver','traer','hablar','comer','vivir','nadar','atender','asistir'],
        tenses: ['isubj'], w: (v, p) => p === '1p' ? 2 : (p === '2p' ? 0.5 : 1) },
-  6: { name: 'Haber constructions', short: 'haber + participle',
+  6: { name: 'Haber constructions',
        verbs: ['hacer','decir','ver','poner','volver','escribir','abrir','romper','morir','cubrir','hablar','comer','vivir','leer','traer'],
        tenses: COMPOUND, w: (v, p) => (PARTICIPLES[v] ? 2 : 1) * (p === '2p' ? 0.5 : 1) },
-  7: { name: 'Stem-changers and spelling', short: 'stem/spelling',
+  7: { name: 'Stem-changers and spelling',
        verbs: ['pedir','dormir','preferir','seguir','sentir','servir','divertirse','morir','leer','creer','construir','caer','oír','buscar','llegar','empezar','pagar','tocar','jugar','sacar','almorzar'],
        tenses: ['pret','pres'],
        w: (v, p, t) => {
@@ -532,10 +608,10 @@ const TIERS = {
          if (SPELL_CGZ(v)) return p === '1s' ? 4 : 0.3;
          return isThird(PIDX[p]) ? 3 : (p === '2p' ? 0.2 : 0.6);
        } },
-  8: { name: 'Reflexive verbs by person', short: 'reflexive',
+  8: { name: 'Reflexive verbs by person',
        verbs: ['levantarse','acostarse','despertarse','ducharse','vestirse','sentarse','acordarse','quejarse','divertirse','aburrirse','quedarse','caerse','olvidarse'],
        tenses: ['pres','pret','impf','fut','pperf'], w: (v, p, t) => (t === 'pret' ? 1.5 : 1) * (p === '2p' ? 0.5 : 1) },
-  9: { name: 'High-frequency regulars (speed)', short: 'regular speed',
+  9: { name: 'High-frequency regulars (speed)',
        verbs: ['hablar','comer','vivir','trabajar','estudiar','caminar','cocinar','escribir','abrir','aprender','correr','beber','llamar','ayudar','necesitar','tomar'],
        tenses: ['pres','pret','impf','fut','cond'], w: (v, p) => p === '2p' ? 0.5 : 1 },
 };
@@ -556,111 +632,110 @@ function tierPool(t, vosotros) {
 function fkey(verb, p, tense) { return verb + '|' + p + '|' + tense; }
 function parseKey(key) { const [verb, p, tense] = key.split('|'); return { verb, p, tense }; }
 function displayKey(key) {
-  if (key.startsWith('ctx|')) return 'ctx: ' + key.slice(4, 44);
+  if (key.startsWith('ctx|')) return key.slice(4, 60);
   const { verb, p, tense } = parseKey(key);
-  return verb + '·' + p + '·' + (TENSES[tense] ? TENSES[tense].label : tense);
-}
-function tierOf(key) {
-  for (const t of Object.keys(TIERS)) if (tierPool(+t, true).some(f => f.key === key)) return +t;
-  return 0;
+  return verb + '·' + (PERSON_LABEL[p] || p) + '·' + (TENSES[tense] ? TENSES[tense].label : tense);
 }
 
 /* =====================================================================
-   6. CONTEXT SENTENCES (Section 3 / 8). [sentence, verb, person, tense, tier, expected, hint?]
+   6. CONTEXT SENTENCES (Sections 3 and 9)
+   [sentence, verb, person, tense, tier, expected, English, trigger rule]
    The answer is generated by the conjugator; "expected" is checked by the self-test.
    ===================================================================== */
+const PS = 'present subjunctive', IS = 'imperfect subjunctive';
 const CONTEXT = [
-  ['Espero que tú ____ (venir) mañana.', 'venir', '2s', 'psubj', 4, 'vengas'],
-  ['Ojalá que ellos ____ (poder) venir.', 'poder', '3p', 'psubj', 4, 'puedan'],
-  ['Quiero que nosotros ____ (hacer) la reserva.', 'hacer', '1p', 'psubj', 4, 'hagamos'],
-  ['Es importante que yo ____ (saber) la hora.', 'saber', '1s', 'psubj', 4, 'sepa'],
-  ['No creo que ella ____ (estar) en casa.', 'estar', '3s', 'psubj', 4, 'esté'],
-  ['Creo que ella ____ (estar) en casa.', 'estar', '3s', 'pres', 4, 'está'],
-  ['Dudo que ellos ____ (ir) a la fiesta.', 'ir', '3p', 'psubj', 4, 'vayan'],
-  ['Me alegro de que tú ____ (venir).', 'venir', '2s', 'ppsubj', 6, 'hayas venido', 'haber + participio'],
-  ['Cuando yo ____ (llegar) a casa, te llamo.', 'llegar', '1s', 'psubj', 4, 'llegue'],
-  ['Si yo ____ (tener) tiempo, viajaría más.', 'tener', '1s', 'isubj', 5, 'tuviera'],
-  ['Si yo tuviera tiempo, ____ (viajar) más.', 'viajar', '1s', 'cond', 2, 'viajaría'],
-  ['Si llueve mañana, nosotros ____ (quedarse) en casa.', 'quedarse', '1p', 'fut', 2, 'nos quedaremos'],
-  ['Si lloviera mañana, nosotros ____ (quedarse) en casa.', 'quedarse', '1p', 'cond', 2, 'nos quedaríamos'],
-  ['Mi madre quería que yo ____ (estudiar) medicina.', 'estudiar', '1s', 'isubj', 5, 'estudiara'],
-  ['Ayer ellos ____ (hacer) la cena.', 'hacer', '3p', 'pret', 1, 'hicieron'],
-  ['Cuando era niño, nosotros ____ (tener) un perro.', 'tener', '1p', 'impf', 3, 'teníamos'],
-  ['Mañana nosotros ____ (tener) mucho trabajo.', 'tener', '1p', 'fut', 2, 'tendremos'],
-  ['Dijeron que ____ (venir) el viernes (ellos).', 'venir', '3p', 'cond', 2, 'vendrían'],
-  ['Hoy yo no ____ (comer) nada.', 'comer', '1s', 'pperf', 6, 'he comido'],
-  ['Cuando llegué, ellos ya ____ (empezar) a cenar.', 'empezar', '3p', 'plusc', 6, 'habían empezado'],
-  ['Si yo ____ (saber) la verdad, te habría llamado.', 'saber', '1s', 'pluscsubj', 6, 'hubiera sabido'],
-  ['Para mañana, yo ya ____ (terminar) el informe.', 'terminar', '1s', 'futperf', 6, 'habré terminado'],
-  ['Ayer yo ____ (estar) en Boston todo el día.', 'estar', '1s', 'pret', 1, 'estuve'],
-  ['Mi esposa ____ (traer) el postre ayer.', 'traer', '3s', 'pret', 1, 'trajo'],
-  ['Ayer mis padres me ____ (dar) un regalo.', 'dar', '3p', 'pret', 1, 'dieron'],
-  ['El año pasado nosotros ____ (ir) a México.', 'ir', '1p', 'pret', 1, 'fuimos'],
-  ['Anoche tú me ____ (decir) la verdad.', 'decir', '2s', 'pret', 1, 'dijiste'],
-  ['La semana pasada ellos no ____ (poder) venir.', 'poder', '3p', 'pret', 1, 'pudieron'],
-  ['Ayer yo ____ (poner) las llaves en la mesa.', 'poner', '1s', 'pret', 1, 'puse'],
-  ['El lunes pasado ella ____ (venir) a cenar.', 'venir', '3s', 'pret', 1, 'vino'],
-  ['Anoche ellos ____ (traer) vino a la fiesta.', 'traer', '3p', 'pret', 1, 'trajeron'],
-  ['Anoche nosotros ____ (ver) una película.', 'ver', '1p', 'pret', 1, 'vimos'],
-  ['Ayer yo ____ (tener) que trabajar hasta tarde.', 'tener', '1s', 'pret', 1, 'tuve'],
-  ['El año que viene yo ____ (hacer) un viaje a España.', 'hacer', '1s', 'fut', 2, 'haré'],
-  ['Mañana ellos ____ (salir) temprano.', 'salir', '3p', 'fut', 2, 'saldrán'],
-  ['Creo que mañana ____ (haber) mucha gente.', 'haber', '3s', 'fut', 2, 'habrá'],
-  ['Si tuviera dinero, ella ____ (poner) una tienda.', 'poner', '3s', 'cond', 2, 'pondría'],
-  ['Con más tiempo, nosotros ____ (poder) terminarlo.', 'poder', '1p', 'cond', 2, 'podríamos'],
-  ['Si me lo pidieras, yo te lo ____ (decir).', 'decir', '1s', 'cond', 2, 'diría'],
-  ['Si llueve, tú ____ (venir) en coche.', 'venir', '2s', 'fut', 2, 'vendrás'],
-  ['De niña, ella ____ (ser) muy tímida.', 'ser', '3s', 'impf', 3, 'era'],
-  ['Cuando éramos jóvenes, nosotros ____ (ir) a la playa cada verano.', 'ir', '1p', 'impf', 3, 'íbamos'],
-  ['Antes nosotros ____ (vivir) en Chicago.', 'vivir', '1p', 'impf', 3, 'vivíamos'],
-  ['Cuando trabajábamos juntos, nosotros ____ (hablar) todos los días.', 'hablar', '1p', 'impf', 3, 'hablábamos'],
-  ['Cuando era pequeño, yo ____ (ver) dibujos animados cada tarde.', 'ver', '1s', 'impf', 3, 'veía'],
-  ['Mientras ella cocinaba, nosotros ____ (hacer) la tarea.', 'hacer', '1p', 'impf', 3, 'hacíamos'],
-  ['Es necesario que tú ____ (tener) paciencia.', 'tener', '2s', 'psubj', 4, 'tengas'],
-  ['Ojalá que ____ (hacer) buen tiempo mañana.', 'hacer', '3s', 'psubj', 4, 'haga'],
-  ['No creo que nosotros ____ (poder) ir.', 'poder', '1p', 'psubj', 4, 'podamos'],
-  ['Quiero que ellos me ____ (decir) la verdad.', 'decir', '3p', 'psubj', 4, 'digan'],
-  ['Aunque ____ (llover) mañana, no sé si iremos.', 'llover', '3s', 'psubj', 4, 'llueva'],
-  ['Espero que ustedes ____ (dormir) bien.', 'dormir', '3p', 'psubj', 4, 'duerman'],
-  ['Me alegro de que tú ____ (estar) aquí.', 'estar', '2s', 'psubj', 4, 'estés'],
-  ['Es importante que nosotros ____ (pedir) ayuda.', 'pedir', '1p', 'psubj', 4, 'pidamos'],
-  ['Cuando tú ____ (volver) mañana, cenamos.', 'volver', '2s', 'psubj', 4, 'vuelvas'],
-  ['Dudo que ella ____ (conocer) a mi hermano.', 'conocer', '3s', 'psubj', 4, 'conozca'],
-  ['Ojalá yo ____ (poder) ir contigo, pero no puedo.', 'poder', '1s', 'isubj', 5, 'pudiera'],
-  ['Quería que tú ____ (venir) a la fiesta.', 'venir', '2s', 'isubj', 5, 'vinieras'],
-  ['Me pidió que yo lo ____ (ayudar).', 'ayudar', '1s', 'isubj', 5, 'ayudara'],
-  ['Si nosotros ____ (ser) ricos, viajaríamos más.', 'ser', '1p', 'isubj', 5, 'fuéramos'],
-  ['Si ellos ____ (estar) aquí, todo sería más fácil.', 'estar', '3p', 'isubj', 5, 'estuvieran'],
-  ['Mi jefe quería que nosotros ____ (hacer) horas extra.', 'hacer', '1p', 'isubj', 5, 'hiciéramos'],
-  ['Era importante que ellos ____ (decir) la verdad.', 'decir', '3p', 'isubj', 5, 'dijeran'],
-  ['El instructor quería que nosotros ____ (nadar) más rápido.', 'nadar', '1p', 'isubj', 5, 'nadáramos'],
-  ['Me sorprendió que ellos no ____ (asistir) a la reunión.', 'asistir', '3p', 'isubj', 5, 'asistieran'],
-  ['Esta semana yo ya ____ (ver) tres películas.', 'ver', '1s', 'pperf', 6, 'he visto'],
-  ['Ellos nunca ____ (escribir) una carta a mano.', 'escribir', '3p', 'pperf', 6, 'han escrito'],
-  ['Cuando llegamos, la película ya ____ (empezar).', 'empezar', '3s', 'plusc', 6, 'había empezado'],
-  ['Si hubiera sabido, yo te ____ (llamar).', 'llamar', '1s', 'condperf', 6, 'habría llamado'],
-  ['Me alegro de que ustedes ____ (volver).', 'volver', '3p', 'ppsubj', 6, 'hayan vuelto', 'haber + participio'],
-  ['Para el viernes, nosotros ya ____ (hacer) todo.', 'hacer', '1p', 'futperf', 6, 'habremos hecho'],
-  ['Ayer yo ____ (buscar) mis llaves por todas partes.', 'buscar', '1s', 'pret', 7, 'busqué'],
-  ['Ayer yo ____ (llegar) tarde al trabajo.', 'llegar', '1s', 'pret', 7, 'llegué'],
-  ['El lunes yo ____ (empezar) un libro nuevo.', 'empezar', '1s', 'pret', 7, 'empecé'],
-  ['Anoche el niño ____ (dormir) diez horas.', 'dormir', '3s', 'pret', 7, 'durmió'],
-  ['En el restaurante, ella ____ (pedir) pescado.', 'pedir', '3s', 'pret', 7, 'pidió'],
-  ['Ayer ellos ____ (leer) el periódico.', 'leer', '3p', 'pret', 7, 'leyeron'],
-  ['Ayer nosotros ____ (acostarse) muy tarde.', 'acostarse', '1p', 'pret', 8, 'nos acostamos'],
-  ['Ayer yo ____ (levantarse) a las seis.', 'levantarse', '1s', 'pret', 8, 'me levanté'],
-  ['Todos los días ella ____ (ducharse) por la mañana.', 'ducharse', '3s', 'pres', 8, 'se ducha'],
-  ['Anoche tú ____ (divertirse) mucho en la fiesta.', 'divertirse', '2s', 'pret', 8, 'te divertiste'],
-  ['¿Tú ____ (acordarse) de su nombre?', 'acordarse', '2s', 'pres', 8, 'te acuerdas'],
+  ['Espero que tú ____ (venir) mañana.', 'venir', '2s', 'psubj', 4, 'vengas', 'I hope you come tomorrow.', 'espero que → ' + PS],
+  ['Ojalá que ellos ____ (poder) venir.', 'poder', '3p', 'psubj', 4, 'puedan', 'I hope they can come.', 'ojalá → ' + PS],
+  ['Quiero que nosotros ____ (hacer) la reserva.', 'hacer', '1p', 'psubj', 4, 'hagamos', 'I want us to make the reservation.', 'quiero que → ' + PS],
+  ['Es importante que yo ____ (saber) la hora.', 'saber', '1s', 'psubj', 4, 'sepa', "It's important that I know the time.", 'es importante que → ' + PS],
+  ['No creo que ella ____ (estar) en casa.', 'estar', '3s', 'psubj', 4, 'esté', "I don't think she's at home.", 'no creo que → ' + PS],
+  ['Creo que ella ____ (estar) en casa.', 'estar', '3s', 'pres', 4, 'está', "I think she's at home.", 'creo que → indicative'],
+  ['Dudo que ellos ____ (ir) a la fiesta.', 'ir', '3p', 'psubj', 4, 'vayan', "I doubt they'll go to the party.", 'dudo que → ' + PS],
+  ['Me alegro de que tú ____ (venir).', 'venir', '2s', 'ppsubj', 6, 'hayas venido', "I'm glad you've come.", 'me alegro de que + completed action → present perfect subjunctive'],
+  ['Cuando yo ____ (llegar) a casa, te llamo.', 'llegar', '1s', 'psubj', 4, 'llegue', "When I get home, I'll call you.", 'cuando + future time → ' + PS],
+  ['Si yo ____ (tener) tiempo, viajaría más.', 'tener', '1s', 'isubj', 5, 'tuviera', "If I had time, I'd travel more.", 'si + unlikely condition → ' + IS],
+  ['Si yo tuviera tiempo, ____ (viajar) más.', 'viajar', '1s', 'cond', 2, 'viajaría', 'If I had time, I would travel more.', 'si tuviera … → conditional'],
+  ['Si llueve mañana, nosotros ____ (quedarse) en casa.', 'quedarse', '1p', 'fut', 2, 'nos quedaremos', "If it rains tomorrow, we'll stay home.", 'si + present → future'],
+  ['Si lloviera mañana, nosotros ____ (quedarse) en casa.', 'quedarse', '1p', 'cond', 2, 'nos quedaríamos', "If it rained tomorrow, we'd stay home.", 'si + imperfect subjunctive → conditional'],
+  ['Mi madre quería que yo ____ (estudiar) medicina.', 'estudiar', '1s', 'isubj', 5, 'estudiara', 'My mother wanted me to study medicine.', 'quería que (past trigger) → ' + IS],
+  ['Ayer ellos ____ (hacer) la cena.', 'hacer', '3p', 'pret', 1, 'hicieron', 'Yesterday they made dinner.', 'ayer, completed action → preterite'],
+  ['Cuando era niño, nosotros ____ (tener) un perro.', 'tener', '1p', 'impf', 3, 'teníamos', 'When I was a kid, we had a dog.', 'cuando era niño (background) → imperfect'],
+  ['Mañana nosotros ____ (tener) mucho trabajo.', 'tener', '1p', 'fut', 2, 'tendremos', "Tomorrow we'll have a lot of work.", 'mañana → future'],
+  ['Dijeron que ____ (venir) el viernes (ellos).', 'venir', '3p', 'cond', 2, 'vendrían', 'They said they would come on Friday.', 'dijeron que + later event → conditional'],
+  ['Hoy yo no ____ (comer) nada.', 'comer', '1s', 'pperf', 6, 'he comido', "I haven't eaten anything today.", 'hoy (period still open) → present perfect'],
+  ['Cuando llegué, ellos ya ____ (empezar) a cenar.', 'empezar', '3p', 'plusc', 6, 'habían empezado', 'When I arrived, they had already started dinner.', 'ya, before another past event → pluperfect'],
+  ['Si yo ____ (saber) la verdad, te habría llamado.', 'saber', '1s', 'pluscsubj', 6, 'hubiera sabido', 'If I had known the truth, I would have called you.', 'si + unreal past → pluperfect subjunctive'],
+  ['Para mañana, yo ya ____ (terminar) el informe.', 'terminar', '1s', 'futperf', 6, 'habré terminado', "By tomorrow I'll have finished the report.", 'para mañana ya → future perfect'],
+  ['Ayer yo ____ (estar) en Boston todo el día.', 'estar', '1s', 'pret', 1, 'estuve', 'Yesterday I was in Boston all day.', 'ayer, closed period → preterite'],
+  ['Mi esposa ____ (traer) el postre ayer.', 'traer', '3s', 'pret', 1, 'trajo', 'My wife brought dessert yesterday.', 'ayer → preterite'],
+  ['Ayer mis padres me ____ (dar) un regalo.', 'dar', '3p', 'pret', 1, 'dieron', 'Yesterday my parents gave me a present.', 'ayer → preterite'],
+  ['El año pasado nosotros ____ (ir) a México.', 'ir', '1p', 'pret', 1, 'fuimos', 'Last year we went to Mexico.', 'el año pasado → preterite'],
+  ['Anoche tú me ____ (decir) la verdad.', 'decir', '2s', 'pret', 1, 'dijiste', 'Last night you told me the truth.', 'anoche → preterite'],
+  ['La semana pasada ellos no ____ (poder) venir.', 'poder', '3p', 'pret', 1, 'pudieron', "Last week they couldn't come.", 'la semana pasada → preterite'],
+  ['Ayer yo ____ (poner) las llaves en la mesa.', 'poner', '1s', 'pret', 1, 'puse', 'Yesterday I put the keys on the table.', 'ayer → preterite'],
+  ['El lunes pasado ella ____ (venir) a cenar.', 'venir', '3s', 'pret', 1, 'vino', 'Last Monday she came to dinner.', 'el lunes pasado → preterite'],
+  ['Anoche ellos ____ (traer) vino a la fiesta.', 'traer', '3p', 'pret', 1, 'trajeron', 'Last night they brought wine to the party.', 'anoche → preterite'],
+  ['Anoche nosotros ____ (ver) una película.', 'ver', '1p', 'pret', 1, 'vimos', 'Last night we watched a movie.', 'anoche → preterite'],
+  ['Ayer yo ____ (tener) que trabajar hasta tarde.', 'tener', '1s', 'pret', 1, 'tuve', 'Yesterday I had to work late.', 'ayer → preterite'],
+  ['El año que viene yo ____ (hacer) un viaje a España.', 'hacer', '1s', 'fut', 2, 'haré', "Next year I'll take a trip to Spain.", 'el año que viene → future'],
+  ['Mañana ellos ____ (salir) temprano.', 'salir', '3p', 'fut', 2, 'saldrán', "Tomorrow they'll leave early.", 'mañana → future'],
+  ['Creo que mañana ____ (haber) mucha gente.', 'haber', '3s', 'fut', 2, 'habrá', 'I think there will be a lot of people tomorrow.', 'creo que + mañana → future (indicative)'],
+  ['Si tuviera dinero, ella ____ (poner) una tienda.', 'poner', '3s', 'cond', 2, 'pondría', "If she had money, she'd open a shop.", 'si tuviera … → conditional'],
+  ['Con más tiempo, nosotros ____ (poder) terminarlo.', 'poder', '1p', 'cond', 2, 'podríamos', 'With more time, we could finish it.', 'hypothetical (con más tiempo) → conditional'],
+  ['Si me lo pidieras, yo te lo ____ (decir).', 'decir', '1s', 'cond', 2, 'diría', "If you asked me, I'd tell you.", 'si + imperfect subjunctive → conditional'],
+  ['Si llueve, tú ____ (venir) en coche.', 'venir', '2s', 'fut', 2, 'vendrás', "If it rains, you'll come by car.", 'si + present → future'],
+  ['De niña, ella ____ (ser) muy tímida.', 'ser', '3s', 'impf', 3, 'era', 'As a girl, she was very shy.', 'description in the past → imperfect'],
+  ['Cuando éramos jóvenes, nosotros ____ (ir) a la playa cada verano.', 'ir', '1p', 'impf', 3, 'íbamos', 'When we were young, we went to the beach every summer.', 'habit (cada verano) → imperfect'],
+  ['Antes nosotros ____ (vivir) en Chicago.', 'vivir', '1p', 'impf', 3, 'vivíamos', 'We used to live in Chicago.', 'antes (used to) → imperfect'],
+  ['Cuando trabajábamos juntos, nosotros ____ (hablar) todos los días.', 'hablar', '1p', 'impf', 3, 'hablábamos', 'When we worked together, we talked every day.', 'habit (todos los días) → imperfect'],
+  ['Cuando era pequeño, yo ____ (ver) dibujos animados cada tarde.', 'ver', '1s', 'impf', 3, 'veía', 'When I was little, I watched cartoons every afternoon.', 'habit (cada tarde) → imperfect'],
+  ['Mientras ella cocinaba, nosotros ____ (hacer) la tarea.', 'hacer', '1p', 'impf', 3, 'hacíamos', 'While she was cooking, we were doing homework.', 'mientras (ongoing) → imperfect'],
+  ['Es necesario que tú ____ (tener) paciencia.', 'tener', '2s', 'psubj', 4, 'tengas', 'You need to be patient.', 'es necesario que → ' + PS],
+  ['Ojalá que ____ (hacer) buen tiempo mañana.', 'hacer', '3s', 'psubj', 4, 'haga', 'I hope the weather is nice tomorrow.', 'ojalá → ' + PS],
+  ['No creo que nosotros ____ (poder) ir.', 'poder', '1p', 'psubj', 4, 'podamos', "I don't think we can go.", 'no creo que → ' + PS],
+  ['Quiero que ellos me ____ (decir) la verdad.', 'decir', '3p', 'psubj', 4, 'digan', 'I want them to tell me the truth.', 'quiero que → ' + PS],
+  ['Aunque ____ (llover) mañana, iremos a la playa.', 'llover', '3s', 'psubj', 4, 'llueva', "Even if it rains tomorrow, we'll go to the beach.", 'aunque + uncertain → ' + PS],
+  ['Espero que ustedes ____ (dormir) bien.', 'dormir', '3p', 'psubj', 4, 'duerman', 'I hope you all sleep well.', 'espero que → ' + PS],
+  ['Me alegro de que tú ____ (estar) aquí.', 'estar', '2s', 'psubj', 4, 'estés', "I'm glad you're here.", 'me alegro de que → ' + PS],
+  ['Es importante que nosotros ____ (pedir) ayuda.', 'pedir', '1p', 'psubj', 4, 'pidamos', "It's important that we ask for help.", 'es importante que → ' + PS],
+  ['Cuando tú ____ (volver) mañana, cenamos.', 'volver', '2s', 'psubj', 4, 'vuelvas', "When you get back tomorrow, we'll have dinner.", 'cuando + future time → ' + PS],
+  ['Dudo que ella ____ (conocer) a mi hermano.', 'conocer', '3s', 'psubj', 4, 'conozca', 'I doubt she knows my brother.', 'dudo que → ' + PS],
+  ['Ojalá yo ____ (poder) ir contigo, pero no puedo.', 'poder', '1s', 'isubj', 5, 'pudiera', "I wish I could go with you, but I can't.", 'ojalá + unlikely wish → ' + IS],
+  ['Quería que tú ____ (venir) a la fiesta.', 'venir', '2s', 'isubj', 5, 'vinieras', 'I wanted you to come to the party.', 'quería que → ' + IS],
+  ['Me pidió que yo lo ____ (ayudar).', 'ayudar', '1s', 'isubj', 5, 'ayudara', 'He asked me to help him.', 'me pidió que → ' + IS],
+  ['Si nosotros ____ (ser) ricos, viajaríamos más.', 'ser', '1p', 'isubj', 5, 'fuéramos', "If we were rich, we'd travel more.", 'si + unreal present → ' + IS],
+  ['Si ellos ____ (estar) aquí, todo sería más fácil.', 'estar', '3p', 'isubj', 5, 'estuvieran', 'If they were here, everything would be easier.', 'si + unreal present → ' + IS],
+  ['Mi jefe quería que nosotros ____ (hacer) horas extra.', 'hacer', '1p', 'isubj', 5, 'hiciéramos', 'My boss wanted us to work overtime.', 'quería que → ' + IS],
+  ['Era importante que ellos ____ (decir) la verdad.', 'decir', '3p', 'isubj', 5, 'dijeran', 'It was important for them to tell the truth.', 'era importante que → ' + IS],
+  ['El instructor quería que nosotros ____ (nadar) más rápido.', 'nadar', '1p', 'isubj', 5, 'nadáramos', 'The instructor wanted us to swim faster.', 'quería que → ' + IS],
+  ['Me sorprendió que ellos no ____ (asistir) a la reunión.', 'asistir', '3p', 'isubj', 5, 'asistieran', "I was surprised they didn't attend the meeting.", 'me sorprendió que → ' + IS],
+  ['Esta semana yo ya ____ (ver) tres películas.', 'ver', '1s', 'pperf', 6, 'he visto', "This week I've already seen three movies.", 'esta semana (still open) → present perfect'],
+  ['Ellos nunca ____ (escribir) una carta a mano.', 'escribir', '3p', 'pperf', 6, 'han escrito', "They've never written a letter by hand.", 'nunca (up to now) → present perfect'],
+  ['Cuando llegamos, la película ya ____ (empezar).', 'empezar', '3s', 'plusc', 6, 'había empezado', 'When we arrived, the movie had already started.', 'ya, before another past event → pluperfect'],
+  ['Si hubiera sabido, yo te ____ (llamar).', 'llamar', '1s', 'condperf', 6, 'habría llamado', 'If I had known, I would have called you.', 'si hubiera … → conditional perfect'],
+  ['Me alegro de que ustedes ____ (volver).', 'volver', '3p', 'ppsubj', 6, 'hayan vuelto', "I'm glad you all have come back.", 'me alegro de que + completed action → present perfect subjunctive'],
+  ['Para el viernes, nosotros ya ____ (hacer) todo.', 'hacer', '1p', 'futperf', 6, 'habremos hecho', "By Friday we'll have done everything.", 'para + future deadline, ya → future perfect'],
+  ['Ayer yo ____ (buscar) mis llaves por todas partes.', 'buscar', '1s', 'pret', 7, 'busqué', 'Yesterday I looked for my keys everywhere.', 'ayer → preterite (yo: c→qu)'],
+  ['Ayer yo ____ (llegar) tarde al trabajo.', 'llegar', '1s', 'pret', 7, 'llegué', 'Yesterday I got to work late.', 'ayer → preterite (yo: g→gu)'],
+  ['El lunes yo ____ (empezar) un libro nuevo.', 'empezar', '1s', 'pret', 7, 'empecé', 'On Monday I started a new book.', 'completed past action → preterite (yo: z→c)'],
+  ['Anoche el niño ____ (dormir) diez horas.', 'dormir', '3s', 'pret', 7, 'durmió', 'Last night the boy slept ten hours.', 'anoche → preterite (o→u)'],
+  ['Anoche en el restaurante, ella ____ (pedir) pescado.', 'pedir', '3s', 'pret', 7, 'pidió', 'Last night at the restaurant she ordered fish.', 'anoche → preterite (e→i)'],
+  ['Ayer ellos ____ (leer) el periódico.', 'leer', '3p', 'pret', 7, 'leyeron', 'Yesterday they read the newspaper.', 'ayer → preterite (i→y)'],
+  ['Ayer nosotros ____ (acostarse) muy tarde.', 'acostarse', '1p', 'pret', 8, 'nos acostamos', 'Yesterday we went to bed very late.', 'ayer → preterite, reflexive'],
+  ['Ayer yo ____ (levantarse) a las seis.', 'levantarse', '1s', 'pret', 8, 'me levanté', 'Yesterday I got up at six.', 'ayer → preterite, reflexive'],
+  ['Todos los días ella ____ (ducharse) por la mañana.', 'ducharse', '3s', 'pres', 8, 'se ducha', 'She showers every morning.', 'routine (todos los días) → present, reflexive'],
+  ['Anoche tú ____ (divertirse) mucho en la fiesta.', 'divertirse', '2s', 'pret', 8, 'te divertiste', 'Last night you had a lot of fun at the party.', 'anoche → preterite, reflexive'],
+  ['¿Tú ____ (acordarse) de su nombre?', 'acordarse', '2s', 'pres', 8, 'te acuerdas', 'Do you remember his name?', 'present, reflexive (o→ue)'],
 ];
 
 /* =====================================================================
-   7. STATE, STARTER WEIGHTS, LEITNER
+   7. STATE, STARTER WEIGHTS, LEITNER (Section 11)
    ===================================================================== */
 const VERY_HIGH = ['hacer|3p|pret', 'dar|3p|pret', 'estar|1s|pret', 'traer|3s|pret', 'tener|1p|impf', 'tener|1s|fut', 'hacer|3p|fut', 'venir|1p|cond'];
-const DEFAULT_SETTINGS = { vosotros: false, strict: false, shortcuts: true, speak: false, theme: 'auto', font: 'm', drillTiers: [1,2,3,4,5,6,7,8,9] };
+const DEFAULT_SETTINGS = { vosotros: false, english: true, bar: true, haptic: true, voice: 'es-ES', handsfree: false,
+  theme: 'auto', font: 'm', drillTiers: [1,2,3,4,5,6,7,8,9], switchRounds: 5 };
 function freshState() {
-  const s = { version: 1, created: Date.now(), starterLoaded: null, settings: { ...DEFAULT_SETTINGS }, forms: {}, sessions: [], customCtx: [], nextVersion: 'C' };
+  const s = { version: 2, created: Date.now(), starterLoaded: null, settings: { ...DEFAULT_SETTINGS }, forms: {}, sessions: [], customCtx: [], nextVersion: 'C' };
   loadStarter(s);
   return s;
 }
@@ -683,45 +758,47 @@ function formWeight(key, now) {
   const f = state.forms[key];
   if (!f || !f.hist.length) return w;
   if (f.box === 3) return (now - f.last > 7 * DAY) ? w * 0.5 : 0; // retired; weekly spot-check
-  const recent = f.hist.slice(-5);
-  let misses = 0, slow = 0, acc = 0, fast = 0;
-  for (const h of recent) {
-    if (!h.ok) misses++; else if (h.ms > 6000) slow++;
-    if (h.a) acc++;
-    if (h.ok && !h.a && h.ms < 4000) fast++;
+  let misses = 0, slow = 0, fast = 0;
+  for (const h of f.hist.slice(-5)) {
+    if (!h.ok) misses++;
+    else if (h.ms != null && h.ms > 6000) slow++;
+    else if (h.ms != null && h.ms < 4000) fast++;
   }
-  let m = (f.box === 2 ? 0.5 : 1) * (1 + 2 * misses + slow + 0.5 * acc) * Math.pow(0.75, fast);
-  return w * m;
+  // Box 2 (right once) is asked less; a slow "Got it" keeps a reduced but real weight.
+  return w * (f.box === 2 ? 0.5 : 1) * (1 + 2 * misses + slow) * Math.pow(0.75, fast);
 }
-function recordForm(key, ok, ms, accent, now) {
+function recordForm(key, ok, ms, now) {
   const f = state.forms[key] || (state.forms[key] = { box: 1, hist: [], fs: 0, last: 0 });
-  f.hist.push({ ok: ok ? 1 : 0, ms, a: accent ? 1 : 0, t: now });
+  f.hist.push({ ok: ok ? 1 : 0, ms, t: now });
   if (f.hist.length > 10) f.hist = f.hist.slice(-10);
   if (!ok) { f.box = 1; f.fs = 0; }
   else {
-    const fast = ms < 4000 && !accent;
+    const fast = ms != null && ms < 4000;
     f.fs = fast ? (f.fs || 0) + 1 : 0;
     if (f.fs >= 3) { if (f.box !== 3) f.retiredAt = now; f.box = 3; }
     else if (f.box === 1) f.box = 2;
   }
   f.last = now;
 }
-function avgMs(f) { const h = f.hist.slice(-5); return h.reduce((s, x) => s + x.ms, 0) / h.length; }
+function avgMs(f) { const h = f.hist.slice(-5).filter(x => x.ms != null); return h.length ? h.reduce((s, x) => s + x.ms, 0) / h.length : null; }
 function slowestForms(n) {
-  return Object.entries(state.forms).filter(([k, f]) => f.hist.length)
-    .map(([k, f]) => ({ key: k, ms: avgMs(f), n: f.hist.length }))
+  return Object.entries(state.forms).filter(([k, f]) => avgMs(f) != null)
+    .map(([k, f]) => ({ key: k, ms: avgMs(f) }))
     .sort((a, b) => b.ms - a.ms).slice(0, n);
 }
 
 let state;
 function loadState() {
-  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const s = JSON.parse(raw); return upgrade(s); } } catch (e) {}
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) return upgrade(JSON.parse(raw)); } catch (e) {}
   return freshState();
 }
 function upgrade(s) {
   s.settings = { ...DEFAULT_SETTINGS, ...(s.settings || {}) };
   s.forms = s.forms || {}; s.sessions = s.sessions || []; s.customCtx = s.customCtx || [];
   s.nextVersion = s.nextVersion || 'C';
+  // v1 (typed) sessions stored msEnter; v2 stores ms
+  for (const sess of s.sessions) for (const it of sess.items || []) if (it.ms === undefined && it.msEnter !== undefined) it.ms = it.msEnter;
+  s.version = 2;
   if (!s.starterLoaded) loadStarter(s);
   return s;
 }
@@ -735,8 +812,8 @@ function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; le
 function seededRng(seed) { return mulberry32(hashStr(String(seed).trim().toLowerCase())); }
 function pickWeighted(arr, wfn, rng) {
   rng = rng || Math.random;
-  let tot = 0; const ws = arr.map(x => { const w = Math.max(0, wfn(x)); tot += w; return w; });
   if (!arr.length) return null;
+  let tot = 0; const ws = arr.map(x => { const w = Math.max(0, wfn(x)); tot += w; return w; });
   if (tot <= 0) return arr[Math.floor(rng() * arr.length)];
   let r = rng() * tot;
   for (let i = 0; i < arr.length; i++) { r -= ws[i]; if (r <= 0) return arr[i]; }
@@ -745,26 +822,26 @@ function pickWeighted(arr, wfn, rng) {
 function shuffle(a, rng) { rng = rng || Math.random; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 /* =====================================================================
-   9. ITEM BUILDERS FOR EACH MODE
+   9. ITEM BUILDERS
    ===================================================================== */
 function makeFormItem(verb, p, tense, tier, rng) {
   rng = rng || Math.random;
-  const shows = PERSON_SHOW[p];
-  return { kind: 'form', key: fkey(verb, p, tense), verb, p, tense, tier,
-           answers: answersFor(verb, tense, p), labels: partLabels(verb, tense),
+  const shows = PERSON_SHOW[p], d = derive(verb, tense, p);
+  return { kind: 'form', key: fkey(verb, p, tense), verb, p, tense, tier, answer: d.main, alts: d.alts, explain: d.explain,
            personShown: shows[Math.floor(rng() * shows.length)] };
 }
 function ctxList() {
-  const out = CONTEXT.map(c => ({ sentence: c[0], verb: c[1], p: c[2], tense: c[3], tier: c[4], expected: c[5], hint: c[6] || '' }));
-  for (const c of (state ? state.customCtx : [])) out.push({ sentence: c.s, custom: true, answers: c.a.split('/').map(x => x.trim()).filter(Boolean), tier: c.tier || 0,
+  const out = CONTEXT.map(c => ({ sentence: c[0], verb: c[1], p: c[2], tense: c[3], tier: c[4], expected: c[5], english: c[6], rule: c[7] }));
+  for (const c of (state ? state.customCtx : [])) out.push({ custom: true, sentence: c.s, answer: c.a, tier: c.tier || 0, english: c.en || '', rule: c.rule || '',
     verb: ((c.s.match(/\(([^)]+)\)/) || [])[1] || '').trim() });
   return out;
 }
 function makeCtxItem(c) {
   if (c.custom) return { kind: 'ctx', key: 'ctx|' + c.sentence, sentence: c.sentence, verb: c.verb, p: '', tense: '', tier: c.tier,
-    answers: c.answers, labels: c.answers[0].split(' ').length > 1 ? c.answers[0].split(' ').map((_, k) => 'word ' + (k + 1)) : ['verb'], hint: '' };
+    answer: c.answer, alts: [], explain: '', english: c.english, rule: c.rule };
+  const d = derive(c.verb, c.tense, c.p);
   return { kind: 'ctx', key: fkey(c.verb, c.p, c.tense), sentence: c.sentence, verb: c.verb, p: c.p, tense: c.tense, tier: c.tier,
-    answers: answersFor(c.verb, c.tense, c.p), labels: partLabels(c.verb, c.tense), hint: c.hint };
+    answer: d.main, alts: d.alts, explain: d.explain, english: c.english, rule: c.rule };
 }
 // Test: 4 per tier T1–T5, no duplicate forms, distinct verbs within a tier, replayable by seed.
 function buildTest(seed) {
@@ -772,26 +849,15 @@ function buildTest(seed) {
   const used = new Set(), items = [];
   for (const t of [1, 2, 3, 4, 5]) {
     const pool = tierPool(t, false), verbs = new Set();
-    let guard = 0;
-    while (items.filter(x => x.tier === t).length < 4 && guard++ < 500) {
+    let n = 0, guard = 0;
+    while (n < 4 && guard++ < 500) {
       const avail = pool.filter(f => !used.has(f.key) && !verbs.has(f.verb));
       const f = pickWeighted(avail.length ? avail : pool.filter(f => !used.has(f.key)), f => f.w, rng);
-      used.add(f.key); verbs.add(f.verb);
+      used.add(f.key); verbs.add(f.verb); n++;
       items.push(makeFormItem(f.verb, f.p, f.tense, t, rng));
     }
   }
   return shuffle(items, rng);
-}
-function buildWarmup() {
-  const items = VERY_HIGH.map(k => { const { verb, p, tense } = parseKey(k); return makeFormItem(verb, p, tense, tierOf(k) || 1); });
-  const slow = shuffle(slowestForms(30).filter(s => !VERY_HIGH.includes(s.key) && !s.key.startsWith('ctx|')).slice(0, 10));
-  for (const s of slow.slice(0, 4)) { const { verb, p, tense } = parseKey(s.key); items.push(makeFormItem(verb, p, tense, tierOf(s.key) || 0)); }
-  const recent = items.map(i => i.key);
-  while (items.length < 12) {
-    const it = drillPick([1, 2, 3, 4, 5], recent);
-    if (!recent.includes(it.key)) { items.push(it); recent.push(it.key); }
-  }
-  return shuffle(items);
 }
 function drillPick(tiers, recent, rng) {
   rng = rng || Math.random;
@@ -802,7 +868,7 @@ function drillPick(tiers, recent, rng) {
     return { t, w: TIER_PRIORITY[t] * Math.sqrt(Math.max(avg, 0.05)) };
   });
   const t = pickWeighted(tw, x => x.w, rng).t;
-  let pool = tierPool(t, vos).filter(f => !recent.includes(f.key));
+  const pool = tierPool(t, vos).filter(f => !recent.includes(f.key));
   const f = pickWeighted(pool, f => f.w * formWeight(f.key, now), rng);
   return makeFormItem(f.verb, f.p, f.tense, t, rng);
 }
@@ -818,13 +884,14 @@ function switchPersons(n, prev, vos, rng) {
   }
   return seq;
 }
-function buildSwitch(sets, rng) {
+// Each round: a new verb + tense from the weak list (adaptive weight), six persons.
+function buildSwitch(rounds, rng) {
   rng = rng || Math.random;
   const items = []; let prev = null; const usedVT = new Set();
-  for (let s = 0; s < sets; s++) {
+  for (let r = 0; r < rounds; r++) {
     let f, guard = 0;
     do {
-      const t = pickWeighted([1, 2, 3, 4, 5, 9], x => TIER_PRIORITY[x], rng);
+      const t = pickWeighted([1, 2, 3, 4, 5], x => TIER_PRIORITY[x], rng);
       const now = Date.now();
       f = pickWeighted(tierPool(t, false).filter(x => !ONLY_3S[x.verb]), x => x.w * formWeight(x.key, now), rng);
       f = { ...f, tier: t };
@@ -832,7 +899,7 @@ function buildSwitch(sets, rng) {
     usedVT.add(f.verb + f.tense);
     const seq = switchPersons(6, prev, state.settings.vosotros, rng);
     prev = seq[5];
-    seq.forEach((p, k) => { const it = makeFormItem(f.verb, p, f.tense, f.tier, rng); it.set = s + 1; it.setPos = k + 1; items.push(it); });
+    seq.forEach((p, k) => { const it = makeFormItem(f.verb, p, f.tense, f.tier, rng); it.round = r + 1; it.rounds = rounds; it.roundPos = k + 1; items.push(it); });
   }
   return items;
 }
@@ -847,61 +914,47 @@ function buildContext(n) {
 }
 
 /* =====================================================================
-   10. SCORING, LEVEL READ, LOG, CSV
+   10. SCORING, LEVEL READ, SUMMARY TEXT
    ===================================================================== */
+function speedBand(ms) { return ms == null ? '' : ms < 4000 ? 'fast' : ms <= 6000 ? 'ok' : 'slow'; }
 function levelRead(correct, n, avgS) {
-  if (n < 10) return '';
+  if (n < 10 || avgS == null) return '';
   const c20 = correct * 20 / n;
   if (c20 >= 19 && avgS < 3) return 'B2 range';
   if (c20 >= 17 && avgS <= 6) return 'solid B1';
   if (c20 >= 14) return 'working toward B1';
   return 'below the B1 band — keep drilling';
 }
+function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; }
 function summarize(items) {
   const n = items.length;
   const correct = items.filter(i => i.ok).length;
-  const avg = n ? items.reduce((s, i) => s + i.msEnter, 0) / n / 1000 : 0;
-  const slow = items.filter(i => i.msEnter > 6000).length;
-  const accent = items.filter(i => i.accent).length;
-  return { n, correct, avg, slow, accent, read: levelRead(correct, n, avg) };
+  const timed = items.filter(i => i.ms != null);
+  const avg = mean(timed.map(i => i.ms / 1000));
+  const avgOk = mean(timed.filter(i => i.ok).map(i => i.ms / 1000));
+  const slow = timed.filter(i => i.ms > 6000).length;
+  return { n, correct, avg, avgOk, slow, read: levelRead(correct, n, avg) };
 }
 const MODE_NAMES = { test: 'Test', drill: 'Drill', switch: 'Switch', context: 'Context', tier: 'Tier focus', warmup: 'Warm-up' };
+function fmtS(ms) { return ms == null ? '—' : (ms / 1000).toFixed(1) + ' s'; }
+function fmtSec(s) { return s == null ? '—' : s.toFixed(1) + ' s'; }
+function dateStr(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function itemName(i) { return i.key && i.key.startsWith('ctx|') ? '“' + i.sentence + '”' : displayKey(i.key); }
 function sessionLog(sess) {
-  const s = summarize(sess.items), d = new Date(sess.start);
-  const date = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const label = sess.label ? ' — ' + sess.label : '';
+  const s = summarize(sess.items);
   const lines = [];
-  lines.push(`Verb Speed Log — ${date} — ${MODE_NAMES[sess.mode]} mode (${s.n} items)${label}`);
-  lines.push(`Score: ${s.correct}/${s.n}  Avg: ${s.avg.toFixed(1)} s  Slow (>6 s): ${s.slow}  Accent flags: ${s.accent}`);
-  const miss = sess.items.filter(i => !i.ok || i.accent).map(i => {
-    const bits = [i.timeout ? 'timeout' : `typed "${i.typed}"`];
-    let t = `${i.display} (${bits[0]} / ${i.answer}`;
-    if (i.accent) t += ', accent';
-    if (i.failed && i.failed !== 'accent' && !i.accent) t += ', ' + i.failed;
-    return t + `, ${(i.msEnter / 1000).toFixed(1)} s)`;
-  });
-  lines.push('Misses: ' + (miss.length ? miss.join('; ') : 'none'));
-  const slowRight = sess.items.filter(i => i.ok && !i.accent && i.msEnter > 6000).map(i => `${i.display} ${(i.msEnter / 1000).toFixed(1)} s`);
+  lines.push(`Verb Speed — ${dateStr(sess.start)} — ${MODE_NAMES[sess.mode]}${sess.label ? ' ' + sess.label : ''} (${s.n})`);
+  lines.push(`Score: ${s.correct}/${s.n}  Avg: ${fmtSec(s.avg)}  Avg (correct): ${fmtSec(s.avgOk)}  Slow (>6 s): ${s.slow}`);
+  const miss = sess.items.filter(i => !i.ok).map(i => `${itemName(i)} (${i.answer}, ${fmtS(i.ms)})`);
+  lines.push('Missed: ' + (miss.length ? miss.join('; ') : 'none'));
+  const slowRight = sess.items.filter(i => i.ok && i.ms != null && i.ms > 6000).map(i => `${itemName(i)} ${fmtS(i.ms)}`);
   lines.push('Slow but right: ' + (slowRight.length ? slowRight.join('; ') : 'none'));
-  const tiers = {};
-  for (const i of sess.items) { const t = i.tier || 0; tiers[t] = tiers[t] || [0, 0]; tiers[t][1]++; if (i.ok) tiers[t][0]++; }
-  lines.push('Tier summary: ' + Object.keys(tiers).sort((a, b) => a - b).map(t => `${t === '0' ? 'other' : 'T' + t} ${tiers[t][0]}/${tiers[t][1]}`).join(', '));
   if (s.read) lines.push('Read: ' + s.read + ' (working bands, not official)');
   return lines.join('\n');
 }
-const CSV_HEAD = ['date', 'mode', 'tier', 'verb', 'person', 'tense', 'typed', 'correct answer', 'correct', 'accent-only', 'ms to first key', 'ms to enter'];
-function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-function itemsCsv(sessions) {
-  const rows = [CSV_HEAD.join(',')];
-  for (const s of sessions) for (const i of s.items) {
-    rows.push([new Date(i.at).toISOString(), MODE_NAMES[s.mode], i.tier || '', i.verb, i.p, i.tense ? TENSES[i.tense].label : '',
-      i.typed, i.answer, i.ok ? 'yes' : 'no', i.accent ? 'yes' : 'no', i.msFirst == null ? '' : i.msFirst, i.msEnter].map(csvCell).join(','));
-  }
-  return rows.join('\n') + '\n';
-}
 
 /* =====================================================================
-   11. SELF-TEST (Section 9 + extra checks). Open index.html?selftest
+   11. SELF-TEST (Section 10 + extra checks). Open index.html?selftest
    ===================================================================== */
 const SELFTEST_SPEC = `
 hacer·3p·pretérito = hicieron           hacer·3s·pretérito = hizo
@@ -928,7 +981,7 @@ buscar·1s·pretérito = busqué            llegar·1s·pretérito = llegué
 empezar·1s·pretérito = empecé           pedir·3s·pretérito = pidió
 dormir·3p·pretérito = durmieron         leer·3p·pretérito = leyeron
 acostarse·1p·pretérito = nos acostamos`;
-// Extra coverage of the Section 6 rules beyond the Section 9 list.
+// Extra coverage of the Section 7 rules beyond the Section 10 list.
 const SELFTEST_EXTRA = `
 tener·1s·presente = tengo | venir·1s·presente = vengo | hacer·1s·presente = hago | poner·1s·presente = pongo
 salir·1s·presente = salgo | decir·1s·presente = digo | traer·1s·presente = traigo | ver·1s·presente = veo
@@ -966,6 +1019,29 @@ cubrir·3s·pluscuamperfecto = había cubierto | ver·2s·futuro perfecto = habr
 levantarse·1s·presente = me levanto | acostarse·3s·presente = se acuesta | vestirse·3s·pretérito = se vistió | divertirse·3p·pretérito = se divirtieron
 sentarse·1s·presente = me siento | despertarse·2s·presente = te despiertas | caerse·3s·pretérito = se cayó | quedarse·1p·futuro = nos quedaremos
 levantarse·1s·pret. perfecto = me he levantado | acordarse·1p·presente = nos acordamos | olvidarse·3s·imperfecto = se olvidaba | quejarse·3p·presente = se quejan`;
+// Rule line ("stem + ending") shown on Reveal
+const SELFTEST_EXPLAIN = [
+  ['hacer', 'pret', '3p', 'hic- + ieron (strong stem, no accent)'],
+  ['tener', 'fut', '1s', 'tendr- + é (irregular stem, same for futuro and condicional)'],
+  ['hacer', 'pret', '3s', 'hizo (strong stem hic-, 3s hizo)'],
+  ['decir', 'pret', '3p', 'dij- + eron (j-stem takes -eron)'],
+  ['tener', 'impf', '1p', 'ten- + íamos'],
+  ['hablar', 'fut', '1p', 'hablar + emos'],
+  ['buscar', 'pret', '1s', 'busqu- + é (c→qu)'],
+  ['pedir', 'pret', '3s', 'pid- + ió (e→i)'],
+  ['leer', 'pret', '3p', 'le- + yeron (i→y)'],
+  ['tener', 'psubj', '1s', 'teng- + a (from yo tengo)'],
+  ['dormir', 'psubj', '1p', 'durm- + amos (o→u)'],
+  ['hacer', 'isubj', '1p', 'hicié- + ramos (from ellos hicieron; accent before -ramos)'],
+  ['ser', 'psubj', '2s', 'seas (irregular)'],
+  ['hacer', 'pperf', '1s', 'haber he + hecho (irregular participle)'],
+  ['comer', 'pperf', '1s', 'haber he + com- + ido'],
+  ['acostarse', 'pret', '1p', 'nos + acost- + amos'],
+];
+const SELFTEST_STRESS = [['hicieron', 'hici[e]ron'], ['teníamos', 'ten[í]amos'], ['vendríamos', 'vendr[í]amos'], ['hiciéramos', 'hici[é]ramos'],
+  ['estuve', 'est[u]ve'], ['dieron', 'di[e]ron'], ['trajo', 'tr[a]jo'], ['sea', 's[e]a'], ['tengo', 't[e]ngo'], ['fuimos', 'fu[i]mos'],
+  ['sigue', 's[i]gue'], ['quepa', 'qu[e]pa'], ['leyeron', 'ley[e]ron'], ['leer', 'le[e]r'], ['estoy', 'est[o]y'], ['hecho', 'h[e]cho'],
+  ['habrán', 'habr[á]n'], ['vuelto', 'vu[e]lto'], ['juegue', 'ju[e]gue'], ['construyen', 'constr[u]yen'], ['he', 'h[e]']];
 function parseSpecLines(text) {
   const out = [];
   for (const line of text.split('\n')) for (const chunk of line.split(/\s{2,}|\s\|\s/)) {
@@ -977,42 +1053,22 @@ function parseSpecLines(text) {
 function runSelfTests() {
   const results = [];
   const add = (group, name, expected, got) => results.push({ group, name, expected: String(expected), got: String(got), pass: String(expected) === String(got) });
-  // Section 9 list
   for (const c of parseSpecLines(SELFTEST_SPEC)) {
     const tense = LABEL_TO_TENSE[c.label];
     let got; try { got = tense ? conjugate(c.verb, tense, c.p) : 'unknown tense label'; } catch (e) { got = 'ERROR ' + e.message; }
-    add('Section 9', `${c.verb}·${c.p}·${c.label}`, c.expected, got);
+    add('Section 10', `${c.verb}·${c.p}·${c.label}`, c.expected, got);
   }
   for (const c of parseSpecLines(SELFTEST_EXTRA)) {
-    const tense = LABEL_TO_TENSE[c.label];
-    let got; try { got = conjugate(c.verb, tense, c.p); } catch (e) { got = 'ERROR ' + e.message; }
+    let got; try { got = conjugate(c.verb, LABEL_TO_TENSE[c.label], c.p); } catch (e) { got = 'ERROR ' + e.message; }
     add('Extra rules', `${c.verb}·${c.p}·${c.label}`, c.expected, got);
   }
-  // context sentences: generated answer must equal the written answer
+  for (const [v, t, p, want] of SELFTEST_EXPLAIN) add('Stem + ending line', `${v}·${p}·${TENSES[t].label}`, want, derive(v, t, p).explain);
+  for (const [w, want] of SELFTEST_STRESS) add('Stress highlight', w, want, markStress(w));
+  add('Alternate -se form', 'hacer·1s·imperfecto subj. shows hiciese', 'hiciese', derive('hacer', 'isubj', '1s').alts.join());
+  add('Alternate -se form', 'saber·1s·pluscuamperf. subj. shows hubiese sabido', 'hubiese sabido', derive('saber', 'pluscsubj', '1s').alts.join());
   for (const c of CONTEXT) add('Context sentences', c[0], c[5], conjugate(c[1], c[3], c[2]));
   add('Context sentences', 'at least 60 built-in sentences', true, CONTEXT.length >= 60);
-  // -se forms accepted
-  add('Grading', 'hiciese accepted for hacer·1s·imperfecto subj.', true, grade('hiciese', answersFor('hacer', 'isubj', '1s'), ['verb'], false).ok);
-  add('Grading', 'hubiese sabido accepted', true, grade('hubiese sabido', answersFor('saber', 'pluscsubj', '1s'), ['auxiliary', 'participle'], false).ok);
-  // accent handling
-  const ten = answersFor('tener', 'impf', '1p');
-  const g1 = grade('teniamos', ten, ['verb'], false), g2 = grade('teniámos', ten, ['verb'], false), g3 = grade('teniamos', ten, ['verb'], true);
-  add('Grading', 'teniamos = correct + accent flag', 'true/true', g1.ok + '/' + g1.accent);
-  add('Grading', 'teniámos = correct + accent flag', 'true/true', g2.ok + '/' + g2.accent);
-  add('Grading', 'teniamos with strict accents = wrong', 'false/true', g3.ok + '/' + g3.accent);
-  add('Grading', 'TENÍAMOS (caps) = correct', 'true/false', (r => r.ok + '/' + r.accent)(grade('  TENÍAMOS ', ten, ['verb'], false)));
-  add('Grading', 'shortcut "tene\'is" style: teni\'amos → teníamos', 'teníamos', applyShortcuts("teni'amos"));
-  // haber halves
-  const hh = answersFor('hacer', 'pperf', '1s'), hl = partLabels('hacer', 'pperf');
-  add('Grading', 'he hecho = right', true, grade('he hecho', hh, hl, false).ok);
-  add('Grading', 'ha hecho → auxiliary failed', 'auxiliary', grade('ha hecho', hh, hl, false).failed);
-  add('Grading', 'he hacido → participle failed', 'participle', grade('he hacido', hh, hl, false).failed);
-  add('Grading', 'ha hacido → both failed', 'auxiliary + participle', grade('ha hacido', hh, hl, false).failed);
-  add('Grading', 'hecho alone → auxiliary failed', 'auxiliary', grade('hecho', hh, hl, false).failed);
-  const ra = answersFor('acostarse', 'pret', '1p'), rl = partLabels('acostarse', 'pret');
-  add('Grading', 'se acostamos → pronoun failed', 'pronoun', grade('se acostamos', ra, rl, false).failed);
-  add('Grading', 'nos acostaron → verb failed', 'verb', grade('nos acostaron', ra, rl, false).failed);
-  // Test mode
+  add('Context sentences', 'every sentence has English and a trigger rule', true, CONTEXT.every(c => c[6] && c[7]));
   const saved = state; state = freshState();
   const tA = buildTest('Version C'), tB = buildTest('Version C'), tC = buildTest('Version D');
   add('Test mode', '20 items', 20, tA.length);
@@ -1022,34 +1078,35 @@ function runSelfTests() {
   add('Test mode', 'different seed gives a different set', true, tA.map(i => i.key).join() !== tC.map(i => i.key).join());
   let dupAny = 0, tierBad = 0;
   for (let k = 0; k < 100; k++) { const t = buildTest('seed' + k); if (new Set(t.map(i => i.key)).size !== 20) dupAny++; if ([1,2,3,4,5].some(x => t.filter(i => i.tier === x).length !== 4)) tierBad++; }
-  add('Test mode', '100 random seeds: no duplicates / balanced', '0/0', dupAny + '/' + tierBad);
-  // Switch mode
+  add('Test mode', '100 random seeds: duplicates / unbalanced', '0/0', dupAny + '/' + tierBad);
   let b2b = 0, total = 0;
-  for (let k = 0; k < 200; k++) { const sw = buildSwitch(4); total += sw.length; for (let j = 1; j < sw.length; j++) if (sw[j].p === sw[j - 1].p) b2b++; }
+  for (let k = 0; k < 200; k++) { const sw = buildSwitch(5); total += sw.length; for (let j = 1; j < sw.length; j++) if (sw[j].p === sw[j - 1].p) b2b++; }
   add('Switch mode', '200 sessions: same person back to back', 0, b2b);
-  add('Switch mode', 'session length (4 sets × 6)', 24 * 200, total);
-  // Drill: no repeat within 5
+  add('Switch mode', 'default 5 rounds × 6 prompts', 30 * 200, total);
   let rep = 0; const recent = [];
   for (let k = 0; k < 300; k++) { const it = drillPick([1,2,3,4,5,6,7,8,9], recent); if (recent.includes(it.key)) rep++; recent.push(it.key); if (recent.length > 5) recent.shift(); }
   add('Drill', '300 picks: same form within 5 prompts', 0, rep);
-  // Starter weights
-  add('Starter weights', 'fresh state seeds the 8 Version A misses', 8, VERY_HIGH.filter(k => state.forms[k] && state.forms[k].box === 1).length);
+  add('Starter weights', 'fresh state seeds the 8 Version A misses in Box 1', 8, VERY_HIGH.filter(k => state.forms[k] && state.forms[k].box === 1).length);
   add('Starter weights', 'hicieron weight very high', 30, seedWeight('hacer|3p|pret'));
   add('Starter weights', 'Tier 4–6 forms weight high', 4, seedWeight('pedir|1p|psubj'));
   add('Starter weights', 'regular present weight normal', 1, seedWeight('hablar|1s|pres'));
-  // Leitner
   const k = 'hablar|1s|pres';
-  for (let j = 0; j < 3; j++) recordForm(k, true, 2000, false, Date.now());
-  add('Leitner', 'three fast rights → Box 3 (retired)', 3, state.forms[k].box);
+  recordForm(k, true, 8000, Date.now());
+  add('Leitner', 'Got it but slow → Box 2, still drilled', 'true', String(state.forms[k].box === 2 && formWeight(k, Date.now()) > 0));
+  for (let j = 0; j < 3; j++) recordForm(k, true, 2000, Date.now());
+  add('Leitner', 'three fast Got its in a row → Box 3 (retired)', 3, state.forms[k].box);
   add('Leitner', 'retired form not shown before a week', 0, formWeight(k, Date.now()));
-  recordForm(k, false, 9000, false, Date.now());
+  add('Leitner', 'retired form returns as a spot-check after a week', true, formWeight(k, Date.now() + 8 * DAY) > 0);
+  recordForm(k, false, 9000, Date.now());
   add('Leitner', 'a miss returns it to Box 1', 1, state.forms[k].box);
-  // Warm-up
-  const wu = buildWarmup();
-  add('Warm-up', '12 prompts, includes the 8 misses', '12/8', wu.length + '/' + VERY_HIGH.filter(k => wu.some(i => i.key === k)).length);
-  // Export / import round trip
   const json = JSON.stringify(state); const back = upgrade(JSON.parse(json));
   add('Export/Import', 'round trip keeps history', JSON.stringify(state.forms), JSON.stringify(back.forms));
+  const log = sessionLog({ start: new Date(2026, 10, 28).getTime(), mode: 'test', label: '', items: [
+    { key: 'hacer|3p|pret', answer: 'hicieron', ok: false, ms: 9100 }, { key: 'dar|3p|pret', answer: 'dieron', ok: true, ms: 8300 },
+    { key: 'tener|1s|pres', answer: 'tengo', ok: true, ms: 2000 }] });
+  add('Summary', 'header', 'Verb Speed — 2026-11-28 — Test (3)', log.split('\n')[0]);
+  add('Summary', 'missed line', 'Missed: hacer·ellos·pretérito (hicieron, 9.1 s)', log.split('\n')[2]);
+  add('Summary', 'slow-but-right line', 'Slow but right: dar·ellos·pretérito 8.3 s', log.split('\n')[3]);
   state = saved;
   return results;
 }
@@ -1058,8 +1115,10 @@ function runSelfTests() {
    12. UI
    ===================================================================== */
 const $ = id => document.getElementById(id);
-let S = null; // current session
-const TIMEOUT_MS = 12000;
+let S = null;          // current session
+let S_last = null;     // last summarized session (for Again / Replay / Copy)
+const BAR_MS = 10000;
+const BLOCK = 20;      // summary every 20 prompts in endless modes
 
 function showScreen(name) {
   for (const id of ['home', 'run', 'end', 'settings', 'selftest']) $(id).classList.toggle('hidden', id !== name);
@@ -1069,231 +1128,264 @@ function applyLook() {
   document.documentElement.dataset.theme = state.settings.theme;
   document.documentElement.style.setProperty('--fs', ({ s: '16px', m: '18px', l: '21px', xl: '24px' })[state.settings.font] || '18px');
 }
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
-function fmtS(ms) { return (ms / 1000).toFixed(1) + ' s'; }
 
 function renderHome() {
   $('ver').textContent = 'v' + APP_VERSION;
   const forms = Object.values(state.forms);
-  const retired = forms.filter(f => f.box === 3).length;
-  const box1 = forms.filter(f => f.box === 1).length;
-  const box2 = forms.filter(f => f.box === 2).length;
   const weekAgo = Date.now() - 7 * DAY;
   const weekSessions = state.sessions.filter(s => s.start > weekAgo);
-  const stats = [[retired, 'forms retired (Box 3)'], [box1, 'forms in Box 1'], [box2, 'forms in Box 2'], [weekSessions.length, 'sessions, last 7 days']];
+  const stats = [[forms.filter(f => f.box === 3).length, 'forms retired'], [forms.filter(f => f.box === 1).length, 'forms in Box 1'],
+    [forms.filter(f => f.box === 2).length, 'forms in Box 2'], [weekSessions.length, 'sessions, last 7 days']];
   $('stats').innerHTML = stats.map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
   const slow = slowestForms(10);
-  $('slowest').innerHTML = slow.length ? `<table class="list"><tr><th>Form</th><th>Answer</th><th>Avg (last 5)</th></tr>` +
+  $('slowest').innerHTML = slow.length ? `<table class="list"><tr><th>Form</th><th>Answer</th><th>Avg</th></tr>` +
     slow.map(s => { const a = s.key.startsWith('ctx|') ? '' : (p => conjugate(p.verb, p.tense, p.p))(parseKey(s.key));
-      return `<tr><td>${esc(displayKey(s.key))}</td><td>${esc(a)}</td><td class="${s.ms > 6000 ? 'bad' : s.ms > 4000 ? 'warn' : 'ok'}">${fmtS(s.ms)}</td></tr>`; }).join('') + '</table>'
-    : '<span class="muted">No answers yet. Start with the Warm-up.</span>';
-  const byT = {}; const byTier = {};
+      return `<tr><td>${esc(displayKey(s.key))}</td><td>${esc(a)}</td><td class="${s.ms > 6000 ? 'bad' : s.ms >= 4000 ? 'warn' : 'ok'}">${fmtS(s.ms)}</td></tr>`; }).join('') + '</table>'
+    : '<span class="muted">No answers yet. Start with a Test or a Drill.</span>';
+  const byT = {};
   for (const s of weekSessions) for (const i of s.items) {
+    if (i.ms == null) continue;
     const k = i.tense ? TENSES[i.tense].label : 'own sentences';
-    (byT[k] = byT[k] || []).push(i.msEnter);
-    if (i.tier) (byTier[i.tier] = byTier[i.tier] || []).push(i.msEnter);
+    (byT[k] = byT[k] || []).push(i.ms);
   }
-  const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
   const tKeys = Object.keys(byT);
   $('by-tense').innerHTML = tKeys.length ? `<table class="list"><tr><th>Tense</th><th>Prompts</th><th>Avg</th></tr>` +
-    tKeys.sort((a, b) => avg(byT[b]) - avg(byT[a])).map(k => `<tr><td>${esc(k)}</td><td>${byT[k].length}</td><td>${fmtS(avg(byT[k]))}</td></tr>`).join('') + '</table>' +
-    `<div class="muted" style="font-size:.85rem;margin-top:6px">By tier: ${Object.keys(byTier).sort((a,b)=>a-b).map(t => `T${t} ${fmtS(avg(byTier[t]))}`).join(' · ')}</div>`
+    tKeys.sort((a, b) => mean(byT[b]) - mean(byT[a])).map(k => `<tr><td>${esc(k)}</td><td>${byT[k].length}</td><td>${fmtS(mean(byT[k]))}</td></tr>`).join('') + '</table>'
     : '<span class="muted">Nothing in the last 7 days.</span>';
   const rec = state.sessions.slice(-6).reverse();
   $('recent').innerHTML = rec.length ? `<table class="list">` + rec.map(s => { const m = summarize(s.items);
-    return `<tr><td>${new Date(s.start).toLocaleDateString()}</td><td>${MODE_NAMES[s.mode]}${s.label ? ' · ' + esc(s.label) : ''}</td><td>${m.correct}/${m.n}</td><td>${m.avg.toFixed(1)} s</td></tr>`; }).join('') + '</table>'
+    return `<tr><td>${dateStr(s.start)}</td><td>${MODE_NAMES[s.mode] || s.mode}${s.label ? ' · ' + esc(s.label) : ''}</td><td>${m.correct}/${m.n}</td><td>${fmtSec(m.avg)}</td></tr>`; }).join('') + '</table>'
     : '<span class="muted">No sessions yet.</span>';
   if (!$('test-seed').value) $('test-seed').value = 'Version ' + state.nextVersion;
-  $('starter-note').textContent = `Starter weights from ${state.starterLoaded} loaded (the 8 Version A misses are in Box 1). Progress is saved in this browser; use Export to keep a copy.`;
+  $('switch-rounds').value = String(state.settings.switchRounds);
+  $('starter-note').textContent = `Starter weights from ${state.starterLoaded} loaded (the 8 Version A misses start in Box 1). Progress is saved in this browser; use Export to keep a copy.`;
 }
-
 function populateTierSelect() {
   $('tier-select').innerHTML = Object.entries(TIERS).map(([t, T]) => `<option value="${t}">Tier ${t}: ${esc(T.name)}</option>`).join('');
   $('set-tiers').innerHTML = Object.entries(TIERS).map(([t, T]) => `<label><input type="checkbox" data-tier="${t}"> Tier ${t}: ${esc(T.name)}</label>`).join('');
 }
 
+/* ---------- wake lock ---------- */
+let wakeLock = null;
+async function lockScreen() { try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) { wakeLock = null; } }
+function unlockScreen() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
+
+/* ---------- speech ---------- */
+function speak(text, onend) {
+  if (!('speechSynthesis' in window)) { if (onend) onend(); return; }
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    const want = state.settings.voice;
+    const vs = speechSynthesis.getVoices();
+    const v = vs.find(v => v.lang.replace('_', '-').toLowerCase() === want.toLowerCase()) || vs.find(v => /^es/i.test(v.lang));
+    if (v) u.voice = v;
+    u.lang = want; u.rate = 0.95;
+    if (onend) { u.onend = onend; u.onerror = onend; }
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) { if (onend) onend(); }
+}
+function promptSpeech(it) {
+  if (it.kind === 'ctx') return it.sentence.replace(/_{2,}/, '…').replace(/\(([^)]+)\)/, ', $1,');
+  return `${it.verb}, ${it.personShown}, ${TENSES[it.tense].say}`;
+}
+
 /* ---------- session engine ---------- */
 function startSession(mode, opts) {
   opts = opts || {};
-  S = { mode, label: '', items: [], queue: null, total: null, recent: [], streak: 0, start: Date.now(), cur: null, lastDone: null, opts };
+  S = { mode, label: '', items: [], queue: null, total: null, recent: [], streak: 0, start: Date.now(), blockStart: 0, opts };
   if (mode === 'test') { S.queue = buildTest(opts.seed); S.label = opts.seed; S.seed = opts.seed; }
-  else if (mode === 'warmup') S.queue = buildWarmup();
-  else if (mode === 'switch') S.queue = buildSwitch(4);
+  else if (mode === 'switch') { S.queue = buildSwitch(opts.rounds || 5); S.label = (opts.rounds || 5) + ' rounds'; }
   else if (mode === 'context') S.queue = buildContext(20);
-  else if (mode === 'tier') { S.total = 20; S.tier = opts.tier; S.label = 'Tier ' + opts.tier; }
-  else if (mode === 'drill') { S.tiers = state.settings.drillTiers.length ? state.settings.drillTiers : [1,2,3,4,5]; }
+  else if (mode === 'tier') { S.tier = opts.tier; S.tiers = [opts.tier]; S.label = 'T' + opts.tier; }
+  else if (mode === 'drill') S.tiers = state.settings.drillTiers.length ? state.settings.drillTiers : [1, 2, 3, 4, 5];
   if (S.queue) S.total = S.queue.length;
+  S.handsfree = state.settings.handsfree && mode !== 'test';
   $('run-mode').textContent = MODE_NAMES[mode] + (S.label ? ' · ' + S.label : '');
-  $('feedback').innerHTML = ''; $('feedback').className = 'feedback';
+  $('timebar').classList.toggle('hidden', !state.settings.bar);
   showScreen('run');
+  lockScreen();
   nextPrompt();
 }
 function genNext() {
   if (S.queue) return S.queue[S.items.length] || null;
-  if (S.total && S.items.length >= S.total) return null;
-  const tiers = S.mode === 'tier' ? [S.tier] : S.tiers;
   // Tier 2: sometimes ask the partner tense right after (tendré → tendría)
-  const last = S.lastDone;
-  if (last && last.tier === 2 && last.kind === 'form' && !last.pairNext && Math.random() < 0.35 && tiers.includes(2)) {
-    const other = last.tense === 'fut' ? 'cond' : 'fut';
-    const it = makeFormItem(last.verb, last.p, other, 2);
+  const last = S.items.length ? S.lastItem : null;
+  if (last && last.tier === 2 && last.kind === 'form' && !last.pairNext && S.tiers.includes(2) && Math.random() < 0.35) {
+    const it = makeFormItem(last.verb, last.p, last.tense === 'fut' ? 'cond' : 'fut', 2);
     if (!S.recent.includes(it.key)) { it.pairNext = true; return it; }
   }
-  return drillPick(tiers, S.recent);
+  return drillPick(S.tiers, S.recent);
 }
 function renderPrompt(it) {
   const pr = $('prompt');
+  $('english').classList.add('hidden');
   if (it.kind === 'ctx') {
     pr.className = 'prompt ctx';
     pr.innerHTML = esc(it.sentence).replace(/_{2,}/, '<span class="blank">____</span>').replace(/\(([^)]+)\)/, '<span class="inf">($1)</span>');
-    $('hint').textContent = (it.hint ? it.hint + ' · ' : '') + 'Pick the tense from the trigger' + (it.labels[0] === 'pronoun' ? ' · include the pronoun' : '');
+    if (state.settings.english && it.english) { $('english').textContent = it.english; $('english').classList.remove('hidden'); }
+  } else if (S.mode === 'switch') {
+    pr.className = 'prompt switch';
+    pr.innerHTML = `<span class="person">${esc(it.personShown)}</span><span class="sub">(${esc(it.verb)} · ${esc(TENSES[it.tense].label)})</span>`;
   } else {
-    pr.className = 'prompt' + (S.mode === 'switch' ? ' switch' : '');
-    pr.innerHTML = `<span class="verb">${esc(it.verb)}</span><span class="dot"> · </span><span class="person">${esc(it.personShown)}</span><span class="dot"> · </span><span class="tense">${esc(TENSES[it.tense].label)}</span>`;
-    const h = [];
-    if (S.mode === 'switch') h.push(`set ${it.set}/4 · prompt ${it.setPos}/6 · watch the subject`);
-    if (it.labels.includes('pronoun')) h.push('pronoun + verb');
-    if (it.labels.includes('auxiliary')) h.push('haber + participle (two words)');
-    if (!h.length) h.push('verb form only, no pronoun');
-    $('hint').textContent = h.join(' · ');
+    pr.className = 'prompt';
+    pr.innerHTML = `<span class="part">${esc(it.verb)}</span> <span class="part"><span class="dot">·</span><span class="person">${esc(it.personShown)}</span></span> <span class="part"><span class="dot">·</span>${esc(TENSES[it.tense].label)}</span>`;
   }
 }
 function updateRunbar() {
   if (!S) return;
-  $('run-progress').textContent = S.total ? `${Math.min(S.items.length + 1, S.total)}/${S.total}` : `#${S.items.length + 1}`;
-  if (S.mode === 'drill' || S.mode === 'tier') {
-    const retired = Object.values(state.forms).filter(f => f.box === 3).length;
-    $('run-extra').textContent = `streak ${S.streak} · retired ${retired}`;
-  } else {
-    const c = S.items.filter(i => i.ok).length;
-    $('run-extra').textContent = S.items.length ? `${c}/${S.items.length} right` : '';
-  }
+  const n = S.items.length + (S.cur ? 1 : 0);
+  if (S.mode === 'switch' && S.cur) $('run-progress').textContent = `round ${S.cur.round}/${S.cur.rounds} · ${S.cur.roundPos}/6`;
+  else $('run-progress').textContent = S.total ? `${Math.min(n, S.total)}/${S.total}` : `${n - S.blockStart}/${BLOCK}`;
+  if (S.mode === 'drill' || S.mode === 'tier') $('run-extra').textContent = `streak ${S.streak} · retired ${Object.values(state.forms).filter(f => f.box === 3).length}`;
+  else $('run-extra').textContent = S.items.length ? `${S.items.filter(i => i.ok).length}/${S.items.length} ✓` : '';
+  $('btn-undo').classList.toggle('hidden', !S.undo || S.revealed);
 }
 function nextPrompt() {
+  if (!S) return;
+  if (!S.queue && S.items.length - S.blockStart >= BLOCK) { checkpoint(); return; }
   const it = genNext();
   if (!it) { finishSession(); return; }
-  S.cur = it; S.locked = false;
-  renderPrompt(it); updateRunbar();
-  const inp = $('answer'); inp.value = ''; inp.disabled = false; inp.focus();
-  S.shownAt = performance.now(); S.firstKey = null;
-  clearInterval(S.tick); clearTimeout(S.timeoutT);
-  S.tick = setInterval(tickClock, 100); tickClock();
-  S.timeoutT = setTimeout(() => submitAnswer(true), TIMEOUT_MS);
+  showPrompt(it);
 }
-function tickClock() {
-  if (!S || !S.cur || S.locked) return;
+function showPrompt(it) {
+  S.cur = it; S.revealed = false;
+  renderPrompt(it);
+  $('stage').classList.remove('revealed');
+  $('reveal').classList.add('hidden');
+  $('tap-hint').classList.remove('hidden');
+  $('tap-hint').textContent = S.handsfree ? 'Hands-free: answer aloud after the prompt is read' : 'Say it aloud, then tap anywhere to reveal';
+  $('pre-reveal').classList.remove('hidden');
+  $('post-reveal').classList.add('hidden');
+  updateRunbar();
+  S.shownAt = performance.now();
+  clearInterval(S.tick); clearTimeout(S.hfT);
+  S.tick = setInterval(tickBar, 50); tickBar();
+  if (S.handsfree) speak(promptSpeech(it), () => { if (S && S.cur === it && !S.revealed) S.hfT = setTimeout(() => reveal(true), 4000); });
+}
+function tickBar() {
+  if (!S || !S.cur || S.revealed) return;
   const ms = performance.now() - S.shownAt;
   const fill = $('timefill');
-  fill.style.width = Math.min(100, ms / TIMEOUT_MS * 100) + '%';
-  fill.style.background = ms < 4000 ? 'var(--good)' : ms <= 6000 ? 'var(--warn)' : 'var(--bad)';
-  $('clock').textContent = (ms / 1000).toFixed(1) + ' s';
+  fill.style.width = Math.min(100, ms / BAR_MS * 100) + '%';
+  fill.style.background = ms < 6000 ? 'var(--good)' : ms < 10000 ? 'var(--warn)' : 'var(--bad)';
 }
-function speak(text) {
-  if (!state.settings.speak || !('speechSynthesis' in window)) return;
-  try {
-    const u = new SpeechSynthesisUtterance(text);
-    const vs = speechSynthesis.getVoices();
-    const v = vs.find(v => /^es[-_](ES|MX)/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang));
-    if (v) u.voice = v; u.lang = v ? v.lang : 'es-ES';
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch (e) {}
+function reveal(auto) {
+  if (!S || !S.cur || S.revealed) return;
+  clearInterval(S.tick); clearTimeout(S.hfT);
+  S.revealed = true;
+  const it = S.cur;
+  S.curMs = auto ? null : Math.round(performance.now() - S.shownAt);
+  if (state.settings.haptic && navigator.vibrate) try { navigator.vibrate(15); } catch (e) {}
+  showRevealed(it, S.curMs);
+  if (auto) speak(it.answer);
 }
-function submitAnswer(timeout) {
-  if (!S || !S.cur || S.locked) return;
-  const elapsed = performance.now() - S.shownAt;
-  if (!timeout && elapsed < 300 && !$('answer').value.trim()) return; // guard against a double Enter
-  clearInterval(S.tick); clearTimeout(S.timeoutT);
-  const it = S.cur; S.locked = true;
-  const typed = $('answer').value;
-  const ms = timeout ? TIMEOUT_MS : Math.round(elapsed);
-  const strict = state.settings.strict || !!(TIERS[it.tier] && TIERS[it.tier].strict);
-  const g = timeout ? { ok: false, accent: false, failed: 'timeout' } : grade(typed, it.answers, it.labels, strict);
-  const now = Date.now();
-  const rec = { at: now, key: it.key, kind: it.kind, display: it.kind === 'ctx' && it.key.startsWith('ctx|') ? displayKey(it.key) : displayKey(it.key),
-    tier: it.tier, verb: it.verb, p: it.p, tense: it.tense, typed: norm(typed), answer: it.answers[0], ok: g.ok, accent: g.accent,
-    failed: g.failed, timeout: !!timeout, msFirst: S.firstKey == null ? null : Math.round(S.firstKey - S.shownAt), msEnter: ms };
+function showRevealed(it, ms) {
+  const band = speedBand(ms);
+  $('r-time').textContent = ms == null ? 'hands-free' : (ms / 1000).toFixed(1) + ' s';
+  $('r-time').style.fontSize = ms == null ? '1.4rem' : '';
+  $('r-band').textContent = band; $('r-band').className = 'band ' + band; $('r-band').classList.toggle('hidden', !band);
+  $('r-answer').innerHTML = stressHtml(it.answer);
+  $('r-explain').textContent = it.explain || '';
+  $('r-alt').textContent = it.alts && it.alts.length ? 'also: ' + it.alts.join(', ') : '';
+  $('r-trigger').classList.toggle('hidden', !(it.kind === 'ctx' && it.rule));
+  $('r-trigger').textContent = it.rule || '';
+  $('stage').classList.add('revealed');
+  $('reveal').classList.remove('hidden');
+  $('tap-hint').classList.add('hidden');
+  $('pre-reveal').classList.add('hidden');
+  $('post-reveal').classList.remove('hidden');
+  $('btn-hear').classList.toggle('hidden', S.mode === 'test'); // Test: no Hear it before marking
+  $('timefill').style.width = ms == null ? '0%' : Math.min(100, ms / BAR_MS * 100) + '%';
+  updateRunbar();
+}
+function mark(ok) {
+  if (!S || !S.cur || !S.revealed) return;
+  const it = S.cur, ms = S.curMs, now = Date.now();
+  const rec = { at: now, key: it.key, kind: it.kind, tier: it.tier, verb: it.verb, p: it.p, tense: it.tense, answer: it.answer, ok, ms };
+  if (ms == null) rec.handsfree = true;
   if (it.kind === 'ctx') rec.sentence = it.sentence;
+  const prevForm = state.forms[it.key] ? JSON.parse(JSON.stringify(state.forms[it.key])) : null;
+  S.undo = { it, ms, prevForm, streak: S.streak, recent: S.recent.slice(), lastItem: S.lastItem, testMode: S.mode === 'test' };
   S.items.push(rec);
-  recordForm(it.key, g.ok, ms, g.accent, now);
+  if (S.mode !== 'test') recordForm(it.key, ok, ms, now); // Test records to the trend only, not the Boxes
   S.recent.push(it.key); if (S.recent.length > 5) S.recent.shift();
-  S.streak = g.ok ? S.streak + 1 : 0;
-  S.lastDone = it;
-  S.lastShown = { it, rec };
+  S.streak = ok ? S.streak + 1 : 0;
+  S.lastItem = it;
   saveState();
-  speak(it.answers[0]);
-  const fb = $('feedback');
-  if (g.ok && !g.accent) {
-    fb.className = 'feedback good'; fb.innerHTML = '✓ ' + esc(it.answers[0]) + `<span class="sub">${fmtS(ms)}</span>`;
-    nextPrompt();
-  } else if (g.ok && g.accent) {
-    fb.className = 'feedback warn'; fb.innerHTML = '✓ accent: <b>' + esc(it.answers[0]) + `</b><span class="sub">you typed “${esc(norm(typed))}” · ${fmtS(ms)}</span>`;
-    nextPrompt();
-  } else {
-    $('answer').disabled = true;
-    const why = timeout ? 'timeout' : (g.failed === 'accent' ? 'accent (strict)' : g.failed ? g.failed + ' wrong' : '');
-    fb.className = 'feedback bad';
-    fb.innerHTML = '✗ <b>' + esc(it.answers[0]) + `</b><span class="sub">${typed.trim() ? 'you typed “' + esc(norm(typed)) + '”' : 'no answer'}${why ? ' · ' + esc(why) : ''} · ${fmtS(ms)}</span>`;
-    S.wrongT = setTimeout(() => { if (S) nextPrompt(); }, 1500);
-    updateRunbar();
-  }
+  S.cur = null; S.revealed = false;
+  nextPrompt();
 }
-function showAgain() {
-  if (!S || !S.lastShown) return;
-  const { it, rec } = S.lastShown;
-  const fb = $('feedback');
-  const prev = { cls: fb.className, html: fb.innerHTML };
-  const q = it.kind === 'ctx' ? esc(it.sentence) : esc(it.verb + ' · ' + it.personShown + ' · ' + TENSES[it.tense].label);
-  fb.className = 'feedback warn';
-  fb.innerHTML = `<b>${esc(it.answers[0])}</b><span class="sub">${q}${rec.typed ? ' · you typed “' + esc(rec.typed) + '”' : ''}</span>`;
-  clearTimeout(S.againT);
-  S.againT = setTimeout(() => { if ($('feedback').innerHTML.includes(esc(it.answers[0]))) { fb.className = prev.cls; fb.innerHTML = prev.html; } }, 1500);
+function undoMark() {
+  if (!S || !S.undo || S.revealed || $('run').classList.contains('hidden')) return;
+  const u = S.undo; S.undo = null;
+  S.items.pop();
+  if (!u.testMode) { if (u.prevForm) state.forms[u.it.key] = u.prevForm; else delete state.forms[u.it.key]; }
+  S.streak = u.streak; S.recent = u.recent; S.lastItem = u.lastItem;
+  saveState();
+  clearInterval(S.tick); clearTimeout(S.hfT);
+  S.cur = u.it; renderPrompt(u.it);
+  S.revealed = true; S.curMs = u.ms;
+  showRevealed(u.it, u.ms);
+}
+function hearIt() { if (S && S.cur && S.revealed) speak(S.cur.answer); }
+function saveSession(items) {
+  const sess = { id: Date.now() + Math.random(), start: S.start, mode: S.mode, label: S.label, seed: S.seed, tier: S.tier, items };
+  state.sessions.push(sess);
+  if (state.sessions.length > 300) state.sessions = state.sessions.slice(-300);
+  saveState();
+  return sess;
+}
+function checkpoint() {
+  clearInterval(S.tick); clearTimeout(S.hfT);
+  const sess = saveSession(S.items.slice(S.blockStart));
+  S.blockStart = S.items.length; S.undo = null; S.cur = null;
+  renderEnd(sess, true);
 }
 function finishSession() {
   if (!S) return;
-  clearInterval(S.tick); clearTimeout(S.timeoutT); clearTimeout(S.wrongT);
-  const sess = { id: S.start, start: S.start, mode: S.mode, label: S.label, seed: S.seed, tier: S.tier, items: S.items };
-  const done = S; S = null;
-  if (!sess.items.length) { renderHome(); showScreen('home'); return; }
-  state.sessions.push(sess);
-  if (state.sessions.length > 300) state.sessions = state.sessions.slice(-300);
+  clearInterval(S.tick); clearTimeout(S.hfT);
+  try { speechSynthesis.cancel(); } catch (e) {}
+  unlockScreen();
+  const block = S.items.slice(S.blockStart);
+  if (!block.length) { S = null; renderHome(); showScreen('home'); return; }
+  const sess = saveSession(block);
   if (sess.mode === 'test') {
     const m = /^version ([a-y])$/i.exec(sess.label || '');
     if (m && m[1].toUpperCase() === state.nextVersion) state.nextVersion = String.fromCharCode(state.nextVersion.charCodeAt(0) + 1);
     $('test-seed').value = '';
+    saveState();
   }
-  saveState();
-  renderEnd(sess, done);
+  S = null;
+  renderEnd(sess, false);
 }
-function renderEnd(sess, done) {
+// leaving from a checkpoint summary: that block is already saved
+function dropSession() { if (!S) return; clearInterval(S.tick); clearTimeout(S.hfT); unlockScreen(); S = null; }
+function renderEnd(sess, canContinue) {
   const s = summarize(sess.items);
-  $('end-title').textContent = MODE_NAMES[sess.mode] + (sess.label ? ' · ' + sess.label : '');
+  $('end-title').textContent = MODE_NAMES[sess.mode] + (sess.label ? ' · ' + sess.label : '') + (canContinue ? ' — 20 done' : '');
   $('end-score').textContent = `${s.correct}/${s.n}`;
-  $('end-line').innerHTML = `Avg <b>${s.avg.toFixed(1)} s</b> · slow (>6 s) <b>${s.slow}</b> · accent flags <b>${s.accent}</b> · timeouts <b>${sess.items.filter(i => i.timeout).length}</b>`;
+  $('end-line').innerHTML = `Avg <b>${fmtSec(s.avg)}</b> · avg (correct) <b>${fmtSec(s.avgOk)}</b> · slow (>6 s) <b>${s.slow}</b>`;
   $('end-read').textContent = s.read ? 'Read: ' + s.read : '';
   const prev = state.sessions.filter(x => x.mode === sess.mode && x.id !== sess.id).slice(-3);
   $('end-compare').textContent = prev.length
-    ? `Last ${prev.length} ${MODE_NAMES[sess.mode]}: ` + prev.map(x => { const m = summarize(x.items); return `${m.correct}/${m.n} · ${m.avg.toFixed(1)} s`; }).join(' → ') + `  |  now ${s.correct}/${s.n} · ${s.avg.toFixed(1)} s` +
-      (() => { const pa = prev.reduce((a, x) => a + summarize(x.items).avg, 0) / prev.length; const d = s.avg - pa; return Math.abs(d) < 0.05 ? '' : ` (${d < 0 ? Math.abs(d).toFixed(1) + ' s faster' : d.toFixed(1) + ' s slower'} than their average)`; })()
+    ? `Last ${prev.length} ${MODE_NAMES[sess.mode]}: ` + prev.map(x => { const m = summarize(x.items); return `${m.correct}/${m.n} · ${fmtSec(m.avg)}`; }).join(' → ') + ` | now ${s.correct}/${s.n} · ${fmtSec(s.avg)}`
     : 'First session in this mode — the comparison starts next time.';
   $('end-log').textContent = sessionLog(sess);
-  $('end-items').innerHTML = '<table class="list"><tr><th>Prompt</th><th>Typed</th><th>Answer</th><th>Time</th></tr>' + sess.items.map(i => {
-    const cls = !i.ok ? 'bad' : i.accent ? 'warn' : 'ok';
-    const prompt = i.sentence ? esc(i.sentence) : esc(i.display);
-    return `<tr><td>${prompt}</td><td class="${cls}">${esc(i.timeout && !i.typed ? '(timeout)' : i.typed)}</td><td>${esc(i.answer)}${i.failed && !i.ok ? ' <span class="muted">(' + esc(i.failed) + ')</span>' : ''}</td><td class="${i.msEnter > 6000 ? 'bad' : i.msEnter >= 4000 ? 'warn' : ''}">${fmtS(i.msEnter)}</td></tr>`;
-  }).join('') + '</table>';
+  $('end-items').innerHTML = '<table class="list"><tr><th>Prompt</th><th>Answer</th><th>Time</th></tr>' + sess.items.map(i =>
+    `<tr><td>${esc(i.sentence || displayKey(i.key))}</td><td class="${i.ok ? 'ok' : 'bad'}">${i.ok ? '✓' : '✗'} ${esc(i.answer)}</td><td class="${i.ms > 6000 ? 'bad' : i.ms >= 4000 ? 'warn' : ''}">${fmtS(i.ms)}</td></tr>`).join('') + '</table>';
   $('copy-msg').textContent = '';
+  $('btn-continue').classList.toggle('hidden', !canContinue);
   $('btn-replay').classList.toggle('hidden', sess.mode !== 'test');
+  $('btn-repeat').classList.toggle('hidden', canContinue);
   S_last = sess;
   showScreen('end');
 }
-let S_last = null;
 
 function download(name, text, type) {
   const blob = new Blob([text], { type: type || 'text/plain' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {
     const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
@@ -1302,21 +1394,22 @@ async function copyText(text) {
 }
 function printTest(seed) {
   const items = buildTest(seed);
-  const rows = items.map((it, k) => `<tr><td>${k + 1}</td><td>${esc(it.verb)} · ${esc(it.personShown)} · ${esc(TENSES[it.tense].label)}</td><td style="width:40%"></td></tr>`).join('');
-  const key = items.map((it, k) => `<tr><td>${k + 1}</td><td>${esc(it.verb)} · ${esc(it.personShown)} · ${esc(TENSES[it.tense].label)}</td><td>${esc(it.answers[0])}</td><td>T${it.tier}</td></tr>`).join('');
+  const p = it => `${esc(it.verb)} · ${esc(it.personShown)} · ${esc(TENSES[it.tense].label)}`;
   $('print-area').innerHTML = `<h2>Timed Verb Forms Test — ${esc(seed)}</h2><p>Name: ____________ &nbsp; Date: ________ &nbsp; Start: ______ &nbsp; End: ______ &nbsp; Score: ___/20</p>
-    <table><tr><th>#</th><th>Prompt</th><th>Answer</th></tr>${rows}</table>
-    <div class="pb"></div><h2>Answer key — ${esc(seed)}</h2><table><tr><th>#</th><th>Prompt</th><th>Answer</th><th>Tier</th></tr>${key}</table>`;
+    <table><tr><th>#</th><th>Prompt</th><th>Answer</th></tr>${items.map((it, k) => `<tr><td>${k + 1}</td><td>${p(it)}</td><td style="width:40%"></td></tr>`).join('')}</table>
+    <div class="pb"></div><h2>Answer key — ${esc(seed)}</h2><table><tr><th>#</th><th>Prompt</th><th>Answer</th><th>Tier</th></tr>
+    ${items.map((it, k) => `<tr><td>${k + 1}</td><td>${p(it)}</td><td>${esc(it.answer)}</td><td>T${it.tier}</td></tr>`).join('')}</table>`;
   document.body.classList.add('printing');
   setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing'), 500); }, 50);
 }
 
+const BOOL_SETTINGS = [['set-vosotros', 'vosotros'], ['set-english', 'english'], ['set-bar', 'bar'], ['set-haptic', 'haptic'], ['set-handsfree', 'handsfree']];
 function renderSettings() {
   const st = state.settings;
-  $('set-vosotros').checked = st.vosotros; $('set-strict').checked = st.strict; $('set-shortcuts').checked = st.shortcuts; $('set-speak').checked = st.speak;
-  $('set-theme').value = st.theme; $('set-font').value = st.font;
+  for (const [id, k] of BOOL_SETTINGS) $(id).checked = !!st[k];
+  $('set-voice').value = st.voice; $('set-theme').value = st.theme; $('set-font').value = st.font;
   for (const cb of document.querySelectorAll('#set-tiers input')) cb.checked = st.drillTiers.includes(+cb.dataset.tier);
-  $('set-ctx').value = state.customCtx.map(c => `${c.s} | ${c.a} | ${c.tier || ''}`).join('\n');
+  $('set-ctx').value = state.customCtx.map(c => [c.s, c.a, c.tier || '', c.en || '', c.rule || ''].join(' | ').replace(/( \| )+$/, '')).join('\n');
   $('ctx-msg').textContent = `${CONTEXT.length} built-in + ${state.customCtx.length} of yours`;
 }
 function parseCustomCtx(text) {
@@ -1324,11 +1417,10 @@ function parseCustomCtx(text) {
   text.split('\n').map(l => l.trim()).filter(Boolean).forEach((line, k) => {
     const parts = line.split('|').map(x => x.trim());
     if (parts.length < 2 || !parts[0] || !parts[1] || !/_{2,}/.test(parts[0])) { bad.push(k + 1); return; }
-    out.push({ s: parts[0], a: parts[1], tier: parseInt(parts[2], 10) || 0 });
+    out.push({ s: parts[0], a: parts[1], tier: parseInt(parts[2], 10) || 0, en: parts[3] || '', rule: parts[4] || '' });
   });
   return { out, bad };
 }
-
 function renderSelftest() {
   const res = runSelfTests();
   const fails = res.filter(r => !r.pass);
@@ -1347,44 +1439,42 @@ function renderSelftest() {
 function wireUi() {
   populateTierSelect();
   document.querySelectorAll('.mode[data-mode]').forEach(el => el.addEventListener('click', () => startSession(el.dataset.mode)));
-  $('btn-test').addEventListener('click', () => startSession('test', { seed: $('test-seed').value.trim() || ('Version ' + state.nextVersion) }));
+  const seed = () => $('test-seed').value.trim() || ('Version ' + state.nextVersion);
+  $('btn-test').addEventListener('click', () => startSession('test', { seed: seed() }));
   $('test-seed').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-test').click(); });
-  $('btn-print').addEventListener('click', () => printTest($('test-seed').value.trim() || ('Version ' + state.nextVersion)));
+  $('btn-print').addEventListener('click', () => printTest(seed()));
   $('btn-tier').addEventListener('click', () => startSession('tier', { tier: +$('tier-select').value }));
+  $('switch-rounds').addEventListener('change', e => { state.settings.switchRounds = +e.target.value; saveState(); });
+  $('btn-switch').addEventListener('click', () => startSession('switch', { rounds: state.settings.switchRounds }));
+  $('stage').addEventListener('click', () => { if (S && !S.revealed) reveal(false); });
+  $('btn-reveal').addEventListener('click', () => reveal(false));
+  $('btn-got').addEventListener('click', () => mark(true));
+  $('btn-missed').addEventListener('click', () => mark(false));
+  $('btn-hear').addEventListener('click', hearIt);
+  $('btn-undo').addEventListener('click', undoMark);
   $('btn-end').addEventListener('click', finishSession);
-  $('btn-again').addEventListener('click', () => { showAgain(); $('answer').focus(); });
-  const inp = $('answer');
-  inp.addEventListener('input', () => {
-    if (S && S.firstKey == null) S.firstKey = performance.now();
-    if (state.settings.shortcuts) { const v = applyShortcuts(inp.value); if (v !== inp.value) { const pos = inp.selectionStart - (inp.value.length - v.length); inp.value = v; inp.setSelectionRange(pos, pos); } }
-  });
-  inp.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); submitAnswer(false); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); showAgain(); }
-    else if (e.key === 'Escape') { e.preventDefault(); finishSession(); }
-  });
   document.addEventListener('keydown', e => {
-    if ($('run').classList.contains('hidden')) return;
-    if (e.target === inp) return;
-    if (e.key === 'Escape') finishSession(); else if (e.key === 'ArrowUp') showAgain();
+    if (!S || $('run').classList.contains('hidden')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (k === ' ' || k === 'Enter') { e.preventDefault(); if (!S.revealed) reveal(false); }
+    else if (k === 'ArrowLeft' || k === 'j' || k === 'J') { e.preventDefault(); mark(false); }
+    else if (k === 'ArrowRight' || k === 'k' || k === 'K') { e.preventDefault(); mark(true); }
+    else if ((k === 'h' || k === 'H') && S.mode !== 'test') hearIt();
+    else if (k === 'u' || k === 'U' || k === 'Backspace') { e.preventDefault(); undoMark(); }
+    else if (k === 'Escape') finishSession();
   });
-  $('accents').innerHTML = ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü'].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
-  $('accents').addEventListener('pointerdown', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    e.preventDefault();
-    if (inp.disabled) return;
-    const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? inp.value.length;
-    inp.value = inp.value.slice(0, s) + b.dataset.c + inp.value.slice(en);
-    inp.setSelectionRange(s + 1, s + 1); inp.focus();
-    if (S && S.firstKey == null) S.firstKey = performance.now();
-  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S) lockScreen(); });
   $('btn-copy').addEventListener('click', async () => { $('copy-msg').textContent = (await copyText($('end-log').textContent)) ? 'Copied.' : 'Select the text and copy it.'; });
-  $('btn-csv').addEventListener('click', () => S_last && download(`verbos-${todayStr()}-${S_last.mode}.csv`, itemsCsv([S_last]), 'text/csv'));
-  $('btn-csv-all').addEventListener('click', () => download(`verbos-history-${todayStr()}.csv`, itemsCsv(state.sessions), 'text/csv'));
-  $('btn-home').addEventListener('click', () => { renderHome(); showScreen('home'); });
-  $('btn-repeat').addEventListener('click', () => { if (!S_last) return; startSession(S_last.mode, S_last.mode === 'test' ? { seed: 'Version ' + state.nextVersion } : S_last.mode === 'tier' ? { tier: S_last.tier } : {}); });
+  $('btn-continue').addEventListener('click', () => { if (!S) return; showScreen('run'); lockScreen(); nextPrompt(); });
+  $('btn-home').addEventListener('click', () => { dropSession(); renderHome(); showScreen('home'); });
+  $('btn-repeat').addEventListener('click', () => {
+    if (!S_last) return;
+    const m = S_last.mode;
+    startSession(m, m === 'test' ? { seed: 'Version ' + state.nextVersion } : m === 'tier' ? { tier: S_last.tier } : m === 'switch' ? { rounds: state.settings.switchRounds } : {});
+  });
   $('btn-replay').addEventListener('click', () => S_last && startSession('test', { seed: S_last.seed }));
-  $('btn-export').addEventListener('click', () => download(`verbos-progress-${todayStr()}.json`, JSON.stringify(state), 'application/json'));
+  $('btn-export').addEventListener('click', () => download(`verbos-progress-${dateStr(Date.now())}.json`, JSON.stringify(state), 'application/json'));
   $('btn-import').addEventListener('click', () => $('import-file').click());
   $('import-file').addEventListener('change', async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -1397,8 +1487,8 @@ function wireUi() {
   });
   $('btn-settings').addEventListener('click', () => { renderSettings(); showScreen('settings'); });
   $('btn-settings-done').addEventListener('click', () => { renderHome(); showScreen('home'); });
-  const bindCb = (id, k) => $(id).addEventListener('change', e => { state.settings[k] = e.target.checked; saveState(); });
-  bindCb('set-vosotros', 'vosotros'); bindCb('set-strict', 'strict'); bindCb('set-shortcuts', 'shortcuts'); bindCb('set-speak', 'speak');
+  for (const [id, k] of BOOL_SETTINGS) $(id).addEventListener('change', e => { state.settings[k] = e.target.checked; saveState(); });
+  $('set-voice').addEventListener('change', e => { state.settings.voice = e.target.value; saveState(); speak('Hola, ¿qué tal?'); });
   $('set-theme').addEventListener('change', e => { state.settings.theme = e.target.value; saveState(); applyLook(); });
   $('set-font').addEventListener('change', e => { state.settings.font = e.target.value; saveState(); applyLook(); });
   $('set-tiers').addEventListener('change', () => {
@@ -1416,11 +1506,9 @@ function wireUi() {
 }
 
 function registerPwa() {
-  if (!/^https?:$/.test(location.protocol)) return; // double-clicked file: no manifest/service worker needed
+  if (!/^https?:$/.test(location.protocol)) return; // opened as a file: no manifest/service worker needed
   const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
   if (!('serviceWorker' in navigator)) return;
-  let reloading = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading || S) return; reloading = true; location.reload(); });
   navigator.serviceWorker.register('service-worker.js').then(reg => {
     reg.update();
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
@@ -1433,11 +1521,12 @@ function init() {
   if (/[?&#]selftest\b/.test(location.search + location.hash)) { showScreen('selftest'); renderSelftest(); return; }
   renderHome(); showScreen('home');
   registerPwa();
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
 }
 
 if (typeof document !== 'undefined' && document.getElementById('app')) init();
 else state = freshState();
-if (typeof module !== 'undefined') module.exports = { conjugate, answersFor, grade, runSelfTests, buildTest, buildSwitch, sessionLog, itemsCsv, CONTEXT };
+if (typeof module !== 'undefined') module.exports = { conjugate, derive, runSelfTests, buildTest, buildSwitch, sessionLog, CONTEXT, TIERS };
 </script>
 </body>
 </html>

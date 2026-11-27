@@ -1,6 +1,6 @@
 // Network-first so an installed home-screen copy picks up new deploys as soon
 // as it is online, and falls back to the cache when offline.
-const CACHE_NAME = 'verbos-v1';
+const CACHE_NAME = 'verbos-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {

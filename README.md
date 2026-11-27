@@ -1,41 +1,54 @@
-# Verbos — Verb Speed Drill
+# Verbos — Verb Speed Drill (phone, oral version)
 
-A live, timed, adaptive version of the Timed Verb Forms Test. It trains fast retrieval of
-**verb + person + tense/mood**.
+Timed, adaptive drills for spoken retrieval of **verb + person + tense/mood**. No typing:
 
-- **The whole app is `index.html`.** HTML, CSS and JS are in one file, with no libraries and no server.
-  It works offline and opens by double-click.
-- The other files (`manifest.webmanifest`, `service-worker.js`, `icons/`) are used only when the app
-  is served from GitHub Pages. They let it be added to a phone home screen like Conjuga.
-- Progress is stored in `localStorage`. Use **Export JSON** and **Import JSON** on the home screen to back it up or move it.
+1. A prompt appears and the clock starts (a thin bar fills over 10 s and turns amber at 6 s, red at 10 s).
+2. Say the form out loud.
+3. Tap **Reveal** (or tap anywhere on the card). The clock stops and the app shows your time with a speed
+   label (fast < 4 s, ok 4–6 s, slow > 6 s) and the correct form. The stressed vowel is underlined and written accents are highlighted.
+   Below that is the rule as stem + ending (e.g. *hic- + ieron*, *tendr- + é*). The *-se* form is shown as an alternate, and in Context mode the trigger rule.
+4. Tap **Missed** (left) or **Got it** (right). **Hear it** speaks the form; it doesn't affect the mark.
+   **Undo** fixes a mis-tap.
+
+Be strict: hesitated, self-corrected, or wrong accent/ending = Missed.
+
+## Install on a phone
+
+Open <https://achilles951214.github.io/Verbos/> in Safari or Chrome and use Share → **Add to Home Screen**.
+It then opens full-screen and works offline. The whole app is the one file `index.html`. The manifest, service worker and icons
+are only used when it is served from a web host. The screen stays awake during a session (Wake Lock API, where supported).
+
+On a laptop: Space = Reveal, ← or J = Missed, → or K = Got it, H = Hear it, U = Undo, Esc = End.
 
 ## Modes
 
 | Mode | What it does |
 |---|---|
-| Warm-up | 12 prompts: the 8 Version A misses plus 4 of your slowest forms. For daily use. |
-| Test | 20 items, 4 from each of Tiers 1–5, no duplicates. Seeded, so the same version name (e.g. "Version C") always replays the same set. **Print** makes a paper copy with an answer key. |
-| Drill | Adaptive and endless. Uses a Leitner scheme: Box 1 is missed/new, Box 2 is right once, Box 3 is retired after 3 fast right answers in a row. A retired form comes back once a week as a spot-check. |
-| Switch | 4 sets of 6 prompts. Each set keeps one verb and one tense while the subject changes every prompt, and never repeats back to back. The yo↔él, nosotros↔ellos and tú↔él switches are weighted higher. |
-| Context | 20 trigger sentences picked from 82 built-in ones plus any you add in Settings (`sentence | answer | tier`). |
-| Tier focus | 20 adaptive prompts from one tier (1–9). |
+| Test (20) | 4 from each of Tiers 1–5, no duplicates. Seeded, so the same version name ("Version C") always replays the same set. No Hear it. Results go to the trend line but do not move forms between Boxes. **Print** makes a paper copy with an answer key. |
+| Drill | Adaptive and endless, with a summary every 20 prompts. Uses a Leitner scheme: Box 1 is new/missed, Box 2 is right once, Box 3 is retired after 3 fast Got its in a row. A retired form comes back once a week as a spot-check. |
+| Tier focus | The Drill limited to one tier (1–9). |
+| Context | 20 trigger sentences chosen from 82 built-in ones plus your own (Settings: `sentence \| answer \| tier \| English \| rule`). The English meaning is shown in small type (a setting). |
+| Switch | 5 rounds by default (you can choose). Each round keeps one verb and one tense while the person changes on every prompt. The person never repeats back to back, and yo↔él, nosotros↔ellos and tú↔él are weighted higher. |
 
-## Scoring
+## Summary
 
-- Each prompt records time to first key, time to Enter, what you typed, the answer, right/wrong and accent-only errors.
-- Speed bands are fast < 4 s, ok 4–6 s and slow > 6 s. After 12 s the prompt times out and counts as wrong.
-- An accent-only mistake counts as right but is flagged, unless **Strict accents** is on. Tier 3 (imperfect) is always strict.
-- For haber tenses and reflexive verbs, the app tells you which part was wrong: auxiliary, participle or pronoun.
-- -se imperfect subjunctive forms (*hiciese*, *hubiese*) are accepted.
-- At the end of a session you get a copyable **session log** for the Friday check-in and a **CSV** download.
+After a Test, or after every 20 prompts in the other modes, you get a summary: score, average time (all items and correct items), slow count, the level read and a comparison with your last three sessions in the same mode.
+It also lists missed and slow forms with a **Copy** button. Progress is stored in `localStorage`; **Export/Import JSON** on the home screen backs it up.
 
-## Keys
+## Settings
 
-`Enter` checks the answer · `↑` shows the last answer again · `Esc` ends the session ·
-`a'` → á, `n~` → ñ, `u:` → ü. On-screen buttons are also available for á é í ó ú ñ ü.
+Vosotros, speech voice (es-ES / es-MX), English in Context, 10-second bar, vibration on Reveal, hands-free mode,
+theme, font size, which tiers the Drill uses, and your own trigger sentences.
+
+**Hands-free mode** reads the prompt aloud, waits 4 s, then says and shows the answer. You then tap Got it or Missed. It is not used in Test.
 
 ## Self-test
 
-Open `index.html?selftest`. It checks the conjugation generator against the Section 9 list from the spec,
-about 140 more rule checks, and every built-in context sentence. It also checks the grading, Test-mode balance and replay,
-Switch-mode person order, the Leitner boxes, the starter weights and export/import.
+Open `index.html?selftest`. It checks:
+
+- the Section 10 list from the spec, plus about 140 more conjugation checks;
+- the stem + ending lines and the stress highlighting;
+- all built-in context sentences;
+- Test-mode balance and replay;
+- Switch-mode person order;
+- the Leitner boxes, starter weights, export/import and the summary format.
